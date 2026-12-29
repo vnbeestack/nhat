@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà số 9 Bờ Kè</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/commissioner/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:450 17px/1.5 'Commissioner Variable',sans-serif;color:#fff2e2;min-height:100dvh;background:linear-gradient(#2c2154,#6b3a78 45%,#f08a6a 92%);background-attachment:fixed}
+.t{display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:clamp(20px,4vw,70px);padding:0 clamp(16px,4vw,64px);max-width:1560px;margin:auto}
+.trai{padding:clamp(22px,4vh,48px) 0 40px;display:flex;flex-direction:column;gap:22px}
+h1{font-size:clamp(42px,5.2vw,80px);line-height:1;font-weight:250;letter-spacing:-.045em;text-wrap:balance}
+label,legend{font-weight:650;display:block}input[type=range]{width:100%;accent-color:#ffd37a;height:32px}
+fieldset{border:0;padding:0}.n{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.n label{cursor:pointer;padding:9px 15px;background:#ffffff1f;font-weight:600}.n label:has(:checked){background:#ffd37a;color:#2c1a3c}.n label:has(:focus-visible){outline:3px solid #fff}.n input{position:absolute;opacity:0}
+.kq{font-size:21px;line-height:1.35;font-weight:600}
+.can{background:#fff2e2;color:#2c1a3c;padding:20px 22px 24px}.can h2{font-size:28px;letter-spacing:-.03em;line-height:1.1}.can svg{width:100%;display:block;margin:14px 0}.can button{font:inherit;font-weight:700;background:#6b2d6f;color:#fff;border:0;padding:13px 20px;cursor:pointer;margin-top:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nha{align-self:end;position:relative;margin-top:7vh}
+.mai{height:26px;background:#d9b7a0;margin:0 -12px;position:relative}.mai:before{content:"";position:absolute;bottom:100%;right:12%;width:12%;height:56px;background:#7c5266;box-shadow:-34vw 26px 0 -8px #7c5266}
+.mat{background:#a8747a;padding:clamp(8px,1.6vw,24px);display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(7px,1.35vw,20px) clamp(5px,1.1vw,17px)}
+.cs{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1/1.12;background:#3a2549;border:clamp(2px,.3vw,4px) solid #e9cbb0;border-bottom-width:clamp(4px,.55vw,8px);position:relative;overflow:hidden;transition:background .5s;transition-delay:var(--d)}
+.cs svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;transition-delay:var(--d)}
+.cs.s{background:var(--m)}.cs.s svg{opacity:1}.cs.s:hover{filter:brightness(1.12)}.cs[aria-pressed=true]{outline:clamp(3px,.45vw,6px) solid #fff}.cs:focus-visible{outline:4px solid #fff}
+.cs.b:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#5d4263 0 5px,#4b3354 5px 7px)}
+.tret{background:#6d4351;height:clamp(64px,8vw,118px);display:flex;justify-content:center;align-items:end;gap:4%}.tret i{width:17%;height:70%;background:#ffcf80}.tret i:nth-child(2){width:11%;height:86%;background:#38233f;border:5px solid #e9cbb0;border-bottom:0}
+@media(max-width:860px){.t{grid-template-columns:1fr}.nha{order:0;margin-top:40px}.trai{padding-bottom:0}.can{order:9}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="t"><section class="trai"><h1>Nhà số 9 Bờ Kè</h1><p>80 căn hộ nhìn ra kênh. Chỉnh theo ý bạn, căn nào hợp sẽ sáng đèn.</p>
+<div><label for="g" id="gl"></label><input type="range" id="g" min="1.5" max="7" step=".1" value="4.2"></div>
+<fieldset><legend>Phòng ngủ</legend><div class="n" id="p"></div></fieldset><fieldset><legend>Hướng nhà</legend><div class="n" id="h"></div></fieldset><p class="kq" id="kq" aria-live="polite"></p><div class="can" id="can"></div></section>
+<section class="nha" aria-label="Mặt tiền toà nhà"><div class="mai"></div><div class="mat" id="mat"></div><div class="tret"><i></i><i></i><i></i></div></section></div>
+<script>
+let s=20261;const r=()=>(s=s*16807%2147483647)/2147483647,$=i=>document.getElementById(i),H=['Đông','Đông Nam','Nam','Tây'];
+const N='#4a2338',A=[`<path d="M10 90V60Q10 50 22 50H62Q72 50 72 60V90Z" fill="#b8495a"/><path d="M84 90V30M74 30h20l-5-16h-10z" fill="${N}" stroke="${N}" stroke-width="3"/>`,`<circle cx="50" cy="40" r="11" fill="${N}"/><path d="M30 100Q32 54 50 54T70 100Z" fill="${N}"/>`,`<path d="M34 90V68Q26 40 44 44L46 34L54 44Q66 46 62 70V90Z" fill="${N}"/><path d="M62 88Q82 88 78 66" stroke="${N}" stroke-width="5" fill="none"/>`,`<path d="M40 100L44 74H66L70 100Z" fill="#c4583a"/><path d="M55 74Q30 60 32 34Q52 44 55 74Q58 34 80 28Q82 62 55 74Z" fill="#2f7a5b"/>`,`<rect x="12" y="20" width="76" height="8" fill="${N}"/>${[16,26,34,46,58,66,74].map((x,i)=>`<rect x="${x}" y="28" width="7" height="${20+i%3*6}" fill="${['#b8495a','#2f7a5b','#35589b'][i%3]}"/>`).join('')}<rect x="12" y="58" width="76" height="6" fill="${N}"/>`,`<path d="M0 0H26Q22 60 6 100H0ZM100 0H74Q78 60 94 100H100Z" fill="#d9695f"/><path d="M50 0V26M38 40a12 12 0 0 1 24 0z" stroke="${N}" fill="${N}" stroke-width="3"/>`,`<circle cx="34" cy="50" r="9" fill="${N}"/><circle cx="66" cy="44" r="10" fill="${N}"/><path d="M18 100Q20 62 34 62T50 100ZM50 100Q50 58 66 58T84 100Z" fill="${N}"/>`];
+const C=[];for(let t=11;t>=2;t--)for(let c=1;c<=8;c++){const p=c===1||c===8?3:r()<.3?1:2,dt=[0,46,68,94][p]+(r()*8|0),h=c<3?0:c<5?1:c<7?2:3;C.push({m:`${t}${String(c).padStart(2,0)}`,t,p,dt,h,g:Math.round((dt*.038+t*.055+(h===1?.35:h===3?-.25:0)+r()*.2)*10)/10,b:r()<.16,a:r()*A.length|0,k:['#ffcf72','#ffdf9e','#ffb869','#ffe9bd'][r()*4|0]})}
+let chon=null;C.forEach((c,i)=>{const b=document.createElement('button');b.className='cs'+(c.b?' b':'');b.style.cssText=`--m:${c.k};--d:${(i*37%11)*28}ms`;b.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${A[c.a]}</svg>`;b.onclick=()=>{chon=c;ve()};c.e=b;$('mat').append(b)});
+const nhom=(id,ds)=>ds.forEach(([v,t],i)=>$(id).insertAdjacentHTML('beforeend',`<label><input type="radio" name="${id}" value="${v}" ${i?'':'checked'}>${t}</label>`));nhom('p',[['','Bao nhiêu cũng được'],[1,'1'],[2,'2'],[3,'3']]);nhom('h',[['','Hướng nào cũng được'],...H.map((x,i)=>[i,x])]);
+const vi=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:1})+' tỷ';
+const MB={1:`<rect x="5" y="5" width="150" height="110"/><path d="M155 5H250V115H155M155 60H250"/><text x="80" y="64">Khách và bếp</text><text x="202" y="36">Ngủ</text><text x="202" y="92">Tắm</text>`,2:`<rect x="5" y="5" width="120" height="110"/><path d="M125 5H290V115H125M125 60H290M205 5V115"/><text x="65" y="64">Khách và bếp</text><text x="165" y="36">Ngủ 1</text><text x="247" y="36">Ngủ 2</text><text x="165" y="92">Tắm</text><text x="247" y="92">Ban công</text>`,3:`<rect x="5" y="5" width="120" height="110"/><path d="M125 5H335V115H125M125 60H335M195 5V115M265 5V115"/><text x="65" y="64">Khách và bếp</text><text x="160" y="36">Ngủ 1</text><text x="230" y="36">Ngủ 2</text><text x="300" y="36">Ngủ 3</text><text x="160" y="92">Tắm</text><text x="230" y="92">Tắm</text><text x="300" y="92">Ban công</text>`};
+function ve(){const g=+$('g').value,p=document.querySelector('[name=p]:checked').value,h=document.querySelector('[name=h]:checked').value;$('gl').textContent='Giá tới '+vi(g);let n=0;
+C.forEach(c=>{const ok=!c.b&&c.g<=g&&(!p||c.p==p)&&(h===''||c.h==h);n+=ok;c.e.classList.toggle('s',ok);c.e.tabIndex=ok?0:-1;c.e.style.pointerEvents=ok?'':'none';c.e.setAttribute('aria-label',c.b?`Căn ${c.m}, đã bán`:`Căn ${c.m}, ${c.p} phòng ngủ, ${vi(c.g)}`);c.e.setAttribute('aria-pressed',c===chon)});
+$('kq').textContent=n?`${n} căn đang sáng đèn. Bấm một cửa sổ để vào xem.`:'Chưa căn nào sáng. Thử tăng giá hoặc bỏ bớt điều kiện.';
+$('can').innerHTML=chon?`<h2>Căn ${chon.m}, ${vi(chon.g)}</h2><svg viewBox="0 0 ${[0,255,295,340][chon.p]} 120" fill="none" stroke="#2c1a3c" stroke-width="4"><style>text{font:600 11px Commissioner Variable;fill:#2c1a3c;stroke:none;text-anchor:middle}</style>${MB[chon.p]}</svg><p>Tầng ${chon.t}, ${chon.dt} m², ${chon.p} phòng ngủ, hướng ${H[chon.h]}. ${chon.h===3?'Nắng chiều, đổi lại thấy hoàng hôn trên kênh.':chon.t>7?'Gió nhiều, phơi đồ nửa buổi là khô.':'Gần đường, đi thang bộ được.'}</p><button>Hẹn xem căn ${chon.m}</button>`:'';const b=$('can').querySelector('button');if(b)b.onclick=()=>b.textContent='Chúng tôi sẽ gọi trong hôm nay'}
+document.querySelector('.trai').addEventListener('input',ve);chon=C.find(c=>!c.b&&c.p===2&&c.g<4.2&&c.t===7)||C.find(c=>!c.b&&c.g<4.2);ve();
+</script></body></html>

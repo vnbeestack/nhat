@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sợi Ngang</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody/wdth.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{--a:#c2185b;--b:#ffd166;--sang:color-mix(in oklab,var(--b) 14%,#fff);--dam:color-mix(in oklab,var(--a) 45%,#120812);font:500 17px/1.5 'Anybody Variable',sans-serif;background:var(--sang);color:var(--dam)}
+.tren{display:grid;grid-template-columns:1.25fr 1fr;min-height:100dvh}
+.vai{position:relative;overflow:hidden;min-height:46vh}#vai{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;left:0;bottom:0;background:var(--sang);padding:18px 30px 6px clamp(18px,3vw,44px);font-size:clamp(44px,8vw,128px);line-height:1;font-weight:850;font-stretch:60%;letter-spacing:-.02em}
+.chinh{padding:clamp(24px,3.4vw,52px);display:flex;flex-direction:column;gap:24px;justify-content:center}
+.chinh>p{font-size:19px;max-width:40ch}
+fieldset{border:0;padding:0}legend{font-weight:750;margin-bottom:10px;padding:0}
+.kieu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kieu button{font:inherit;font-size:15px;font-weight:650;padding:0 0 8px;background:none;border:3px solid #0000;color:inherit;cursor:pointer}
+.kieu canvas{width:100%;height:64px;display:block;margin-bottom:6px;image-rendering:pixelated}
+.kieu [aria-pressed=true]{border-color:var(--dam)}
+.mau{display:flex;flex-wrap:wrap;gap:8px}.mau button{width:42px;height:42px;border:0;border-radius:50%;background:var(--m);cursor:pointer;box-shadow:inset 0 0 0 1px #0003}
+.mau [aria-pressed=true]{outline:4px solid var(--dam);outline-offset:3px}
+:focus-visible{outline:3px dashed var(--dam);outline-offset:4px}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.do{display:grid;grid-template-columns:repeat(3,1fr);background:var(--a)}
+.do figure{padding:clamp(20px,3vw,48px);background:color-mix(in oklab,var(--b),#fff calc(var(--i)*28%))}.do svg{width:100%;display:block;filter:drop-shadow(0 10px 14px #0003)}
+.do figcaption{margin-top:18px;font-weight:650;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cuoi{background:var(--dam);color:#fff;padding:clamp(40px,6vw,90px) clamp(18px,4vw,60px);display:flex;flex-wrap:wrap;gap:30px 80px;align-items:end;justify-content:space-between}
+.cuoi h2{font-size:clamp(30px,4.6vw,68px);line-height:1.05;font-stretch:65%;font-weight:800;max-width:16ch}
+.cuoi button{font:inherit;font-weight:750;font-size:19px;background:var(--b);color:#1a0d14;border:0;padding:18px 28px;cursor:pointer}.cuoi button:focus-visible{outline-color:#fff}
+@media(max-width:820px){.tren{grid-template-columns:1fr}.do{grid-template-columns:1fr}.do svg{max-width:320px;margin:auto}}
+</style></head><body>
+<section class="tren"><div class="vai"><canvas id="vai" role="img" aria-label="Tấm vải bạn đang dệt"></canvas><h1>Sợi Ngang</h1></div>
+<div class="chinh"><p>Bạn chọn sợi, chúng tôi dệt tay đúng tấm vải bạn đang thấy, từ nửa mét trở lên.</p>
+<fieldset><legend>Kiểu dệt</legend><div class="kieu" id="kieu"></div></fieldset><fieldset><legend>Sợi dọc</legend><div class="mau" id="ma"></div></fieldset><fieldset><legend>Sợi ngang</legend><div class="mau" id="mb"></div></fieldset>
+<label><b>Độ dày sợi</b><input type="range" id="co" min="5" max="22" value="11"></label></div></section>
+<section class="do" id="do"></section>
+<section class="cuoi"><h2 id="tong"></h2><button id="dat">Xin mẫu vải 10 × 10 cm</button></section>
+<script>
+// Kiểu dệt: go = cách xâu sợi dọc, dap = thứ tự đạp, buoc = go nào nhấc khi đạp
+const chuoi=(...a)=>a.flat(),B4=[[1,1,0,0],[0,1,1,0],[0,0,1,1],[1,0,0,1]];
+const K={'Vân trơn':{go:[0,1],dap:[0,1],buoc:[[1,0],[0,1]]},'Vân chéo':{go:[0,1,2,3],dap:[0,1,2,3],buoc:B4},'Xương cá':{go:[0,1,2,3,0,1,2,3,1,0,3,2,1,0,3,2],dap:[0,1,2,3],buoc:B4},'Kim cương':{go:[0,1,2,3,0,1,2,3,2,1,0,3,2,1],dap:[0,1,2,3,0,1,2,3,2,1,0,3,2,1],buoc:B4},
+'Ô vuông':{go:[0,1],dap:[0,1],buoc:[[1,0],[0,1]],ke:[8,8]},'Sọc cầu vai':{go:[0,1,2,3,3,2,1,0],dap:[0,1,2,3],buoc:B4,ke:[12,3,3,3]}};
+const M=['#c2185b','#e4572e','#ffd166','#2e8b6f','#1f4fbf','#5b2a86','#f7f2e6','#2a1a1f','#8ecae6'];
+let s={k:'Kim cương',a:'#c2185b',b:'#ffd166',c:11};const $=i=>document.getElementById(i);
+const mau=(ke,i,a,b)=>{if(!ke)return a;const t=ke.reduce((x,y)=>x+y);let r=i%t,j=0;while(r>=ke[j])r-=ke[j++];return j%2?b:a};
+function det(c,k,a,b,o,chi=1){const x=c.getContext('2d'),q=K[k],n=Math.ceil(c.width/o),m=Math.ceil(c.height/o);
+for(let j=0;j<m;j++)for(let i=0;i<n;i++){const tren=q.buoc[q.dap[j%q.dap.length]][q.go[i%q.go.length]];x.fillStyle=tren?mau(q.ke,i,a,b):mau(q.ke,j,b,a);x.fillRect(i*o,j*o,o,o);
+if(chi&&o>4){const e=Math.max(1,o*.13);x.fillStyle='#0000002e';tren?x.fillRect(i*o+o-e,j*o,e,o):x.fillRect(i*o,j*o+o-e,o,e);x.fillStyle='#ffffff30';tren?x.fillRect(i*o+o*.22,j*o,e,o):x.fillRect(i*o,j*o+o*.22,o,e)}}}
+const H=[['Khăn choàng','890.000 đ','M110 40Q150 70 190 40L214 62Q196 120 192 180L200 350H140L144 210L112 356L60 338L100 170Q92 110 86 62Z','M144 210Q160 150 186 100M100 170Q124 140 140 90'],['Áo khoác ngắn','2.150.000 đ','M108 50L150 72L192 50L246 84L276 250L228 262L218 190V340H82V190L72 262L24 250L54 84Z','M150 72V340M218 190L214 120M82 190L86 120M100 250H134M166 250H200'],['Túi đi chợ','540.000 đ','M58 140H242L258 350H42Z','M104 190V96Q104 44 150 44Q196 44 196 96V190M52 220H248']];
+$('do').innerHTML=H.map((h,i)=>`<figure style="--i:${i}"><svg viewBox="0 0 300 380" aria-hidden="true"><defs><pattern id="p${i}" width="150" height="150" patternUnits="userSpaceOnUse"><image class="anh" width="150" height="150"/></pattern></defs><path d="${h[2]}" fill="url(#p${i})"/><path class="net" d="${h[3]}" fill="none" stroke="#0006" stroke-width="${i==2?9:3}"/></svg><figcaption><span>${h[0]}</span><span>${h[1]}</span></figcaption></figure>`).join('');
+for(const k in K){const b=document.createElement('button');b.innerHTML=`<canvas width="150" height="64"></canvas>${k}`;b.onclick=()=>{s.k=k;ve()};b.dataset.k=k;$('kieu').append(b)}
+for(const w of'ab')for(const m of M){const b=document.createElement('button');b.style.setProperty('--m',m);b.setAttribute('aria-label','Màu '+m);b.dataset.m=m;b.onclick=()=>{s[w]=m;ve()};$('m'+w).append(b)}
+$('co').oninput=e=>{s.c=+e.target.value;ve()};
+function ve(){const v=$('vai'),d=Math.min(devicePixelRatio,2);v.width=v.clientWidth*d;v.height=v.clientHeight*d;det(v,s.k,s.a,s.b,Math.round(s.c*d));
+document.body.style.setProperty('--a',s.a);document.body.style.setProperty('--b',s.b==='#2a1a1f'?'#cbb9bf':s.b);
+document.querySelectorAll('.kieu button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k===s.k);det(b.firstChild,b.dataset.k,s.a,s.b,5,0)});for(const w of'ab')$('m'+w).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s[w]));
+const q=K[s.k],l=q.ke?q.ke.reduce((x,y)=>x+y):1,g=(x,y)=>y?g(y,x%y):x,L=(x,y)=>x*y/g(x,y),t=document.createElement('canvas'),o=8,n=L(L(q.go.length,q.dap.length),l);t.width=t.height=n*o;det(t,s.k,s.a,s.b,o);const u=t.toDataURL(),w=n*3.4;document.querySelectorAll('pattern').forEach(p=>{p.setAttribute('width',w);p.setAttribute('height',w);p.firstChild.setAttribute('width',w);p.firstChild.setAttribute('height',w);p.firstChild.setAttribute('href',u)});
+$('tong').textContent=`${s.k}, một mét 620.000 đ, dệt trong 9 ngày`;$('dat').textContent='Xin mẫu vải 10 × 10 cm'}
+$('dat').onclick=()=>$('dat').textContent='Đã ghi mẫu này vào sổ dệt';addEventListener('resize',ve);ve();
+</script></body></html>

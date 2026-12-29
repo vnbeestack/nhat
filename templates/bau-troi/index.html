@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trạm quan sát của Mây</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/alegreya/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/alegreya/wght-italic.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}body{font:19px/1.5 'Alegreya Variable',serif;background:#1a2f8f;color:#f2f0ff}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header{position:fixed;left:clamp(18px,3.4vw,48px);top:clamp(18px,3.4vw,44px);max-width:360px;pointer-events:none}
+h1{font-size:clamp(34px,4vw,58px);line-height:1;font-weight:700;margin-bottom:12px}
+.chom{position:fixed;left:clamp(18px,3.4vw,48px);bottom:clamp(18px,3.4vw,40px);display:flex;flex-direction:column;align-items:start;gap:2px}
+.chom button{font:italic 500 24px/1.35 'Alegreya Variable';color:#f2f0ff;background:none;border:0;cursor:pointer;padding:3px 0;text-align:left}
+.chom button:hover,.chom button[aria-pressed=true]{color:#ffd65c}
+:focus-visible{outline:2px solid #ffd65c;outline-offset:4px}
+article{position:fixed;right:0;top:0;bottom:0;width:min(520px,100%);background:#f5f3ff;color:#16205c;padding:clamp(28px,4vw,56px);overflow:auto;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+article.mo{transform:none;visibility:visible}
+article h2{font-size:clamp(32px,3.4vw,46px);line-height:1.08;margin:26px 0 8px}article .m{font-style:italic;color:#4955a5;margin-bottom:22px}article p{margin-bottom:1em;font-size:20px;line-height:1.6}
+.dong{font:600 18px 'Alegreya Variable';background:#16205c;color:#fff;border:0;border-radius:99px;padding:10px 20px;cursor:pointer}
+.gan{font:inherit;display:block;color:#16205c;background:none;border:0;border-top:1px solid #aab2e6;padding:12px 0;width:100%;text-align:left;cursor:pointer}
+.gan:hover{color:#b3480b}
+@media(max-width:640px){header p{display:none}.chom button{font-size:20px}}
+@media(prefers-reduced-motion:reduce){article{transition:none}}
+</style></head><body><canvas id="c" role="img" aria-label="Bản đồ sao, mỗi ngôi sao là một bài viết. Dùng danh sách chòm sao để đọc bằng bàn phím."></canvas>
+<header><h1>Trạm quan sát của Mây</h1><p>Mỗi ngôi sao là một bài viết. Kéo bầu trời để xoay, chạm vào ngôi sao để đọc.</p></header>
+<div class="chom" id="chom"></div><article id="bai" aria-live="polite"></article>
+<script>
+// Chòm: tên, tâm (kinh, vĩ độ), các sao [lệch kinh, lệch vĩ, độ sáng, tên bài], các nét nối
+const K=[{t:'Con Mèo Lười',k:0,v:8,s:[[-22,10,3,'Nuôi mèo trong phòng 12 mét vuông'],[-10,18,2,'Vì sao mèo thích hộp'],[4,10,4,'Một ngày không làm gì'],[16,4,2,'Ngủ trưa là một kỹ năng'],[26,14,2,'Cái đuôi biết nói']],n:[[0,1],[1,2],[2,0],[2,3],[3,4]]},
+{t:'Cái Chảo Gang',k:82,v:-6,s:[[-20,-8,3,'Kho quẹt cho người mới ở riêng'],[-8,-14,2,'Chảo gang của bà ngoại'],[6,-10,4,'Nấu ăn không cân đo'],[8,4,2,'Rán đậu cho giòn'],[-18,4,2,'Ba lần cháy bếp'],[28,8,2,'Đi chợ cuối ngày']],n:[[0,1],[1,2],[2,3],[3,4],[4,0],[3,5]]},
+{t:'Chiếc Xe Đạp',k:165,v:12,s:[[-18,-6,4,'Đạp xe từ Huế vào Quy Nhơn'],[0,8,2,'Vá xăm bên đường'],[18,-6,3,'Đèo dốc và chuối sấy'],[4,-6,2,'Người lạ cho ngủ nhờ']],n:[[0,1],[1,2],[2,3],[3,0],[3,1]]},
+{t:'Quyển Sổ',k:-112,v:-4,s:[[-12,14,3,'Viết mỗi sáng 200 chữ'],[12,12,2,'Bỏ dở thì sao'],[14,-12,4,'Đọc lại nhật ký năm 17'],[-10,-10,2,'Bút chì tốt hơn bút mực']],n:[[0,1],[1,2],[2,3],[3,0],[0,2]]}];
+const S=[];K.forEach((c,ci)=>c.s.forEach(s=>S.push({k:c.k+s[0],v:c.v+s[1],d:s[2],t:s[3],c:ci})));
+document.querySelector('header p').textContent=`${S.length} bài viết, ${K.length} chòm sao. Kéo bầu trời để xoay, chạm vào ngôi sao để đọc.`;
+let hat=7;const rd=()=>(hat=hat*16807%2147483647)/2147483647;const BUI=Array.from({length:700},()=>({k:rd()*360,v:Math.asin(rd()*2-1)*57.3,r:rd()*1.3+.3}));
+const c=document.getElementById('c'),x=c.getContext('2d'),im=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,F,gk=14,gv=4,dk=14,dv=4,re=-1,sang=-1,chon=-1;
+function co(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);F=Math.max(W,H)*.92;can=true}
+const Rr=Math.PI/180;function chieu(k,v){const a=(k-gk)*Rr,b=v*Rr,g=gv*Rr,cz=Math.sin(g)*Math.sin(b)+Math.cos(g)*Math.cos(b)*Math.cos(a);if(cz<.12)return null;const s=2/(1+cz)*F*.5;return[W*.54+s*Math.cos(b)*Math.sin(a),H*.52-s*(Math.cos(g)*Math.sin(b)-Math.sin(g)*Math.cos(b)*Math.cos(a))]}
+function net(ds){x.beginPath();let l=0;for(const[k,v]of ds){const p=chieu(k,v);if(!p){l=0;continue}l?x.lineTo(...p):x.moveTo(...p);l=1}x.stroke()}
+let can=true;
+function ve(){requestAnimationFrame(ve);const ek=((dk-gk+540)%360)-180;if(!can&&Math.abs(ek)<.02&&Math.abs(dv-gv)<.02)return;can=false;const h=im?1:.13;gk+=ek*h;gv+=(dv-gv)*h;
+x.fillStyle='#1a2f8f';x.fillRect(0,0,W,H);x.lineWidth=1;x.strokeStyle='#5167cf';for(let k=0;k<360;k+=15)net(Array.from({length:35},(_,i)=>[k,-85+i*5]));for(let v=-75;v<=75;v+=15)net(Array.from({length:91},(_,i)=>[i*4,v]));
+x.fillStyle='#aab8ff';for(const b of BUI){const p=chieu(b.k,b.v);if(p){x.beginPath();x.arc(p[0],p[1],b.r,0,7);x.fill()}}
+let o=0;K.forEach((q,i)=>{const bat=re===i||sang>=0&&S[sang].c===i;x.strokeStyle=bat?'#ffd65c':'#c9d2ff';x.lineWidth=bat?2:1.3;for(const[a,b]of q.n)net([[S[o+a].k,S[o+a].v],[S[o+b].k,S[o+b].v]]);
+ const p=chieu(q.k+4,q.v-17);if(p){x.font=`italic 600 ${W<640?24:34}px "Alegreya Variable"`;x.textAlign='center';x.fillStyle=bat?'#ffd65c':'#dfe4ff';x.fillText(q.t,...p)}o+=q.s.length});
+S.forEach((s,i)=>{const p=s.p=chieu(s.k,s.v);if(!p)return;const r=(4+s.d*2.8)*(i===sang||i===chon?1.5:1);x.fillStyle=i===chon||i===sang?'#ffd65c':'#fff';x.beginPath();for(let j=0;j<16;j++){const a=j*Math.PI/8,q=j%2?r*.42:j%4?r*.72:r*1.35;x.lineTo(p[0]+Math.cos(a)*q,p[1]+Math.sin(a)*q)}x.fill();
+ if(i===sang||i===chon||W>900&&s.d>2){x.font='500 18px "Alegreya Variable"';x.textAlign='left';x.fillText(s.t,p[0]+r+9,p[1]+6)}})}
+const DOAN=['Tôi bắt đầu ghi lại chuyện này vào một tối cúp điện, khi chẳng còn gì khác để làm ngoài nhìn ra cửa sổ.','Điều học được rất nhỏ: cứ làm chậm hơn một nhịp thì đỡ phải làm lại. Mất ba năm để tin câu đó, và đến giờ thỉnh thoảng vẫn quên.','Đây là đoạn chữ mẫu. Bạn thay bằng bài viết thật của mình, mỗi bài một ngôi sao, bài càng dài sao càng sáng.'];
+const bai=document.getElementById('bai');
+function mo(i){chon=i;re=S[i].c;dk=S[i].k+(innerWidth>900?18:0);dv=S[i].v*.7;can=true;const s=S[i];bai.innerHTML=`<button class="dong">Đóng</button><h2>${s.t}</h2><p class="m">Trong chòm ${K[s.c].t}</p>${DOAN.map(d=>`<p>${d}</p>`).join('')}<h3>Cùng chòm sao</h3>`;S.forEach((q,j)=>{if(q.c===s.c&&j!==i){const b=document.createElement('button');b.className='gan';b.textContent=q.t;b.onclick=()=>mo(j);bai.append(b)}});bai.classList.add('mo');bai.scrollTop=0;const d=bai.querySelector('.dong');d.onclick=dong;d.focus({preventScroll:true})}
+function dong(){bai.classList.remove('mo');chon=-1;can=true}
+K.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q.t;b.onclick=()=>{if(re===i&&chon<0){mo(S.findIndex(s=>s.c===i));return}dong();re=i;dk=q.k;dv=q.v;can=true;[...b.parentNode.children].forEach(e=>e.setAttribute('aria-pressed',e===b))};document.getElementById('chom').append(b)});
+let k0;const gan=e=>{let m=26,r=-1;S.forEach((s,i)=>{if(s.p){const d=Math.hypot(s.p[0]-e.clientX,s.p[1]-e.clientY);if(d<m){m=d;r=i}}});return r};
+c.onpointerdown=e=>{k0={x:e.clientX,y:e.clientY,k:dk,v:dv,di:0};c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(k0){const a=e.clientX-k0.x,b=e.clientY-k0.y;k0.di=Math.max(k0.di,Math.hypot(a,b));dk=k0.k-a/F*70;dv=Math.max(-60,Math.min(60,k0.v+b/F*70));can=true}else{const n=gan(e);if(n!==sang){sang=n;c.style.cursor=n<0?'':'pointer';can=true}}};
+c.onpointerup=e=>{if(k0&&k0.di<6){const n=gan(e);n>=0?mo(n):dong()}k0=null};
+addEventListener('keydown',e=>e.key==='Escape'&&dong());addEventListener('resize',co);document.fonts?.load('italic 600 34px "Alegreya Variable"').finally(()=>can=true);co();ve();
+</script></body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lò Bốn Giờ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/grandstander/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Grandstander Variable',sans-serif;color:var(--chu);background:var(--duoi);font-weight:500}
+.canh{position:relative;height:100dvh;min-height:620px;overflow:hidden;background:linear-gradient(var(--tren),var(--duoi) 75%)}
+.pho{position:absolute;inset:auto 0 0;height:64%;width:100%}
+.loi{position:absolute;left:clamp(20px,5vw,72px);top:clamp(22px,5vh,56px);max-width:620px;z-index:2;pointer-events:none}
+.ten{font-weight:800;font-size:22px;margin-bottom:2vh}
+h1{font-size:clamp(40px,6.2vw,88px);line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+#mota{font-size:clamp(17px,1.5vw,21px);line-height:1.45;margin-top:14px;max-width:34ch}
+#mt{position:absolute;width:clamp(76px,9vw,128px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:var(--sao);touch-action:none;cursor:grab;z-index:1}
+#mt:active{cursor:grabbing}
+.keo{position:absolute;left:50%;bottom:20px;translate:-50%;width:min(720px,calc(100% - 32px));background:#fffdf6;color:#3b1d12;border-radius:18px;padding:12px 22px 14px;z-index:3;display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:center}
+.keo output{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;min-width:3.1em}
+.keo label{grid-column:1/-1;font-size:15px}
+input[type=range]{width:100%;height:34px;accent-color:#d9480f;cursor:pointer}
+.duoi{background:#fffdf6;color:#3b1d12;padding:clamp(48px,9vw,120px) clamp(20px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 80px}
+.duoi h2{font-size:clamp(30px,3.6vw,50px);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}.duoi p{font-size:18px;line-height:1.6;max-width:46ch}
+table{width:100%;border-collapse:collapse;font-size:18px}td{padding:11px 0;border-bottom:3px dotted #e8c9a4}td:last-child{text-align:right;font-weight:700}tr.co td{color:#b83a07}
+g.b{transition:opacity .4s,translate .5s cubic-bezier(.3,1.6,.6,1)}g.b.tat{opacity:0;translate:0 14px}
+#cua,.den{transition:fill .5s}
+.khoi circle{animation:khoi 3.6s infinite linear}.khoi circle:nth-child(2){animation-delay:-1.2s}.khoi circle:nth-child(3){animation-delay:-2.4s}
+@keyframes khoi{from{transform:translate(0,0) scale(.4);opacity:.9}to{transform:translate(46px,-150px) scale(1.7);opacity:0}}
+@media(max-width:640px){.pho{height:52%}}
+@media(prefers-reduced-motion:reduce){.khoi circle{animation:none}}
+</style></head><body>
+<section class="canh" id="canh"><div class="loi"><div class="ten">Lò Bốn Giờ</div><h1 id="tieude"></h1><p id="mota"></p></div><div id="mt"></div>
+<svg class="pho" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="var(--xa)"><path d="M0 200h150v-50h120v90h110v300H0zM800 230h110v-70h90v40h200v340H800z"/></g><g class="den" id="xaden"></g>
+<g class="khoi" id="khoi" fill="#fff"><circle cx="792" cy="70" r="20"/><circle cx="792" cy="70" r="20"/><circle cx="792" cy="70" r="20"/></g>
+<rect x="770" y="70" width="44" height="90" fill="#8a2f14"/><path d="M330 160L380 100H850L900 160Z" fill="#8a2f14"/><rect x="350" y="158" width="530" height="312" fill="var(--tuong)"/>
+<rect x="390" y="260" width="300" height="160" rx="6" class="kinh" fill="var(--kinh)"/><rect x="730" y="250" width="110" height="220" rx="6" fill="#2f6b57"/><rect x="746" y="266" width="78" height="96" fill="var(--kinh)"/><circle cx="824" cy="390" r="6" fill="#ffd36b"/>
+<path d="M390 344H690" stroke="#8a4a24" stroke-width="8"/><path d="M390 418H690" stroke="#8a4a24" stroke-width="8"/><g id="banh"></g>
+<g id="mai"></g><rect x="470" y="176" width="290" height="0"/>
+<rect x="0" y="468" width="1200" height="60" fill="var(--duong)"/>
+<g fill="var(--cay)"><circle cx="230" cy="330" r="74"/><circle cx="180" cy="372" r="50"/><circle cx="284" cy="376" r="46"/><rect x="222" y="380" width="16" height="92"/><circle cx="1010" cy="350" r="62"/><rect x="1003" y="390" width="14" height="82"/></g></svg>
+<div class="keo"><output id="gio"></output><input id="t" type="range" min="0" max="23.75" step=".25" aria-label="Chọn giờ trong ngày"><label for="t">Kéo thanh này hoặc kéo mặt trời để xem tiệm vào giờ khác</label></div></section>
+<section class="duoi"><div><h2>Hôm nay ra lò</h2><table id="lich"></table></div><div><h2>Đặt trước để khỏi hụt</h2><p>Nhắn 0900 000 000 trước 21:00, sáng mai bánh có tên bạn. Tiệm giữ đến 9:00 rồi mới bán cho người khác.</p><p style="margin-top:16px">Bánh còn lại sau 19:00 được chia cho mái ấm cuối đường, nên tiệm không bán giảm giá buổi tối.</p><p style="margin-top:16px">8 đường Bếp Lửa, nghỉ thứ hai.</p></div></section>
+<script>
+const $=s=>document.querySelector(s),R=document.documentElement.style;
+const M=[[0,'#0d1440','#2b2a6b','#6a4a52'],[4,'#1b1f5c','#6b3f7d','#8a5a55'],[5.5,'#5a5fb0','#f79a72','#d98f63'],[7,'#8fd0f2','#ffe0a6','#ffd89a'],[12,'#4bb4f0','#c8edff','#ffe3ab'],[16,'#6bbdf0','#ffe7b5','#ffd79a'],[18,'#7a5bb5','#ff8a4f','#ec9a63'],[19.5,'#2c2a72','#b0508a','#9c5f60'],[24,'#0d1440','#2b2a6b','#6a4a52']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>'rgb('+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*k))+')';
+const C=[[0,'Cả phố ngủ','Bột đang ủ trong bếp. Tiệm mở cửa lúc 6:00.',0,0],[4,'Lò đỏ lửa','Bốn giờ, mẻ bánh mì đầu tiên vào lò. Ai đi ngang cũng ngửi thấy.',0,1],[6,'Bánh mì vừa ra','Vỏ còn nổ lách tách. Mẻ này có 120 ổ và thường hết trước 8:00.',5,1],[8,'Đến lượt bánh ngọt','Sừng bò, su kem và bánh chuối cùng ra tủ.',10,1],[11,'Mẻ trưa','Bánh mì kẹp nguội, ăn được ngay ở bậc thềm.',8,0],[14,'Giờ của bánh bông lan','Bánh nướng chậm, bán theo lát, kèm trà đá miễn phí.',7,1],[17,'Tan tầm rồi','Còn vài ổ cuối trên kệ. Đến nhanh thì kịp.',3,0],[19,'Hết bánh','Tiệm đóng cửa lúc 19:00. Mai lại bốn giờ nhé.',0,0]];
+let s='';for(let i=0;i<9;i++)s+=`<path d="M${340+i*61} 170h61v52a30.5 26 0 0 1-61 0z" fill="${i%2?'#fff6e2':'#e2502a'}"/>`;$('#mai').innerHTML=s;
+s='';for(let i=0;i<10;i++){const x=420+(i%5)*60,y=i<5?416:342;s+=`<g class="b tat">${i%3===0?`<path d="M${x-24} ${y-6}q0-24 24-24t24 24z" fill="#d98232"/><path d="M${x-10} ${y-26}l6 14m6-16l6 14" stroke="#fbe0b0" stroke-width="4"/>`:i%3===1?`<path d="M${x-24} ${y-4}q-2-30 24-30t24 30q-8-12-24-12t-24 12z" fill="#e89a3c"/>`:`<rect x="${x-18}" y="${y-30}" width="36" height="26" rx="5" fill="#f3c26b"/><path d="M${x-18} ${y-18}h36" stroke="#fff3d6" stroke-width="6"/>`}</g>`}$('#banh').innerHTML=s;
+s='';for(const[x,y]of[[30,240],[80,240],[180,190],[225,190],[180,250],[300,280],[930,200],[960,250],[1040,240],[1110,240],[1110,300]])s+=`<rect x="${x}" y="${y}" width="22" height="30"/>`;$('#xaden').innerHTML=s;
+$('#lich').innerHTML=[[6,'Bánh mì vỏ giòn','6.000 đ'],[8,'Sừng bò bơ','28.000 đ'],[8,'Su kem trứng','15.000 đ'],[11,'Bánh mì kẹp chả','25.000 đ'],[14,'Bông lan theo lát','20.000 đ']].map(a=>`<tr data-g="${a[0]}"><td>${a[0]}:00</td><td>${a[1]}</td><td>${a[2]}</td></tr>`).join('');
+const t=$('#t');
+function ve(){const h=+t.value;let i=0;while(M[i+1][0]<=h)i++;const a=M[i],b=M[i+1],k=(h-a[0])/(b[0]-a[0]);
+R.setProperty('--tren',mix(a[1],b[1],k));R.setProperty('--duoi',mix(a[2],b[2],k));R.setProperty('--tuong',mix(a[3],b[3],k));
+const ng=h>5.6&&h<18.2,toi=h<5||h>18.6;R.setProperty('--chu',h>6&&h<17?'#43180b':'#fff8e4');R.setProperty('--kinh',h>=3.5&&h<19.5&&(toi||h<6.5)||h>17&&h<19.5?'#ffd257':h<3.5||h>=19.5?'#33305e':'#bfe6ee');
+R.setProperty('--xa',toi?'#23235a':'color-mix(in oklab,var(--tren),var(--duoi))');$('#xaden').style.fill=toi?'#ffcf5a':'#ffffff55';R.setProperty('--cay',toi?'#173a43':'#3f8f5c');R.setProperty('--duong',toi?'#17173f':'#b8765a');R.setProperty('--sao',ng?'#fff1a8':'#e9ecff');
+const p=ng?(h-5.6)/12.6:(((h-18.2)+24)%24)/11.4;const m=$('#mt');m.style.left=8+p*84+'%';m.style.top=62-Math.sin(p*Math.PI)*46+'%';
+let c=C[0];for(const x of C)if(h>=x[0])c=x;$('#tieude').textContent=c[1];$('#mota').textContent=c[2];[...$('#banh').children].forEach((g,i)=>g.classList.toggle('tat',i>=c[3]));$('#khoi').style.display=c[4]?'':'none';
+$('#gio').textContent=String(h|0).padStart(2,0)+':'+String(h%1*60).padStart(2,0);document.querySelectorAll('#lich tr').forEach(r=>r.classList.toggle('co',h>=+r.dataset.g&&h<19))}
+t.oninput=ve;const n=new Date();t.value=Math.floor((n.getHours()+n.getMinutes()/60)*4)/4;ve();
+let x0,h0;$('#mt').onpointerdown=e=>{x0=e.clientX;h0=+t.value;e.target.setPointerCapture(e.pointerId)};$('#mt').onpointermove=e=>{if(x0===undefined)return;t.value=((h0+(e.clientX-x0)/innerWidth*15)+24)%24;ve()};$('#mt').onpointerup=()=>x0=undefined;
+</script></body></html>

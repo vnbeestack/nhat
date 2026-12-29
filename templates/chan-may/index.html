@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chân Mây, dẫn đường leo núi</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/wdth.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 18px/1.55 'Archivo Variable',sans-serif;color:#2c2415;background:#cfe0b4}
+#c{position:fixed;inset:0;width:100%;height:100%}
+#tuyen{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.muc{min-height:135dvh;padding:18dvh clamp(18px,5vw,80px);position:relative;display:flex;align-items:center}
+.muc>div{background:#fdfbf0;padding:clamp(24px,2.6vw,40px);max-width:460px;box-shadow:0 0 0 1px #2c2415,0 0 0 7px #fdfbf0,0 0 0 8px #2c2415}
+.muc:nth-of-type(even){justify-content:end;padding-right:clamp(110px,15vw,240px)}
+.dau{min-height:125dvh;align-items:start;padding-top:9dvh}.dau>div{max-width:760px;background:none;box-shadow:none;padding:0}
+h1{font-size:clamp(56px,11.5vw,176px);line-height:.95;font-weight:800;font-stretch:62%;letter-spacing:-.02em;margin-bottom:20px}
+.dau p{font-size:clamp(18px,1.7vw,24px);background:#fdfbf0;padding:12px 18px;max-width:36ch}
+h2{font-size:clamp(30px,3.2vw,46px);line-height:1.05;font-weight:800;font-stretch:75%;margin-bottom:12px}
+.so{color:#a8125c;font-weight:750;margin-bottom:6px}
+.muc a{display:inline-block;margin-top:18px;background:#a8125c;color:#fff;font-weight:700;padding:14px 22px;text-decoration:none}a:focus-visible{outline:3px solid #2c2415;outline-offset:3px}
+.thuoc{position:fixed;right:clamp(10px,2.4vw,36px);top:9dvh;bottom:9dvh;width:64px;border-right:3px solid #2c2415;background:repeating-linear-gradient(#2c2415 0 2px,#0000 2px 2.5%) right/14px 100% no-repeat}
+.kim{position:absolute;right:0;translate:0 50%;background:#a8125c;color:#fff;font-weight:750;font-variant-numeric:tabular-nums;padding:5px 24px 5px 10px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);white-space:nowrap}
+@media(max-width:640px){.muc:nth-of-type(even){padding-right:60px}.muc{padding-right:60px}.thuoc{width:30px}.kim{font-size:15px}}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas>
+<svg id="tuyen" aria-hidden="true"><path id="d" pathLength="1" d="M120 930C260 880 230 760 370 740S560 800 600 680S440 560 500 460S700 470 730 360S640 230 690 150" fill="none" stroke="#a8125c" stroke-width="6" stroke-linecap="round"/></svg>
+<main><section class="muc dau"><div><h1>Chân Mây</h1><p>Dẫn đường leo núi cho nhóm từ 4 đến 10 người. Cuộn xuống để đi thử bốn ngày.</p></div></section>
+<section class="muc"><div><p class="so">Ngày 1, 420 m lên 980 m</p><h2>Ruộng bậc thang và ba con suối</h2><p>Đi 9 cây số, phần lớn có bóng cây. Đến trại lúc 15:00, còn kịp tắm suối trước khi trời lạnh.</p></div></section>
+<section class="muc"><div><p class="so">Ngày 2, 980 m lên 1.760 m</p><h2>Rừng rêu</h2><p>Đoạn dốc nhất. Người dẫn đường đi cuối đoàn, và cả đoàn đi theo nhịp người chậm nhất.</p></div></section>
+<section class="muc"><div><p class="so">Ngày 3, 1.760 m lên 2.640 m</p><h2>Lên khỏi mây</h2><p>Dậy lúc 3:30. Nếu trời quang, mặt trời lên từ dưới chân bạn lúc 5:40.</p></div></section>
+<section class="muc"><div><p class="so">Ngày 4, xuống núi</p><h2>Giữ chỗ cho nhóm bạn</h2><p>4.200.000 đ một người, gồm ăn, lều, bảo hiểm và người khuân đồ. Tháng 10 đến tháng 3 là mùa đẹp.</p><a href="tel:0900000000">Gọi 0900 000 000</a></div></section></main>
+<div class="thuoc" aria-hidden="true"><div class="kim" id="kim">420 m</div></div>
+<script>
+const c=document.getElementById('c'),g=c.getContext('webgl2',{antialias:false}),kim=document.getElementById('kim'),d=document.getElementById('d'),im=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F=`#version 300 es
+precision highp float;uniform vec2 r;uniform float p,t;uniform vec2 m;out vec4 o;
+float h(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
+float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 q){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(q);q=mat2(1.6,1.2,-1.2,1.6)*q;a*=.47;}return s;}
+float cao(vec2 u){vec2 q=u*vec2(r.x/r.y,1.);float dinh=exp(-3.6*distance(q,vec2(.69*r.x/r.y,.86)));return fb(q*2.3+3.7)*.62+dinh*.62+u.y*.16;}
+void main(){vec2 u=gl_FragCoord.xy/r;float z=cao(u),e=1.5/r.y;vec2 gr=vec2(cao(u+vec2(e*r.y/r.x,0))-z,cao(u+vec2(0,e))-z)/e;
+vec2 ls=normalize(m-u+vec2(.001));float sang=clamp(.5-dot(gr,ls)*.17,0.,1.);
+vec3 k=mix(vec3(.70,.84,.58),vec3(.90,.89,.66),smoothstep(.3,.62,z));k=mix(k,vec3(.93,.78,.58),smoothstep(.6,.85,z));k=mix(k,vec3(.99,.96,.92),smoothstep(.95,1.15,z));k*=.84+.3*sang;
+float s=z*34.,fw=fwidth(s),l=1.-smoothstep(0.,1.4,abs(fract(s-.5)-.5)/fw);float s5=s/5.,l5=1.-smoothstep(0.,2.3,abs(fract(s5-.5)-.5)/fwidth(s5));
+k=mix(k,vec3(.55,.33,.14),max(l*.5,l5*.9));
+if(z<.27){k=vec3(.52,.77,.9);float w=1.-smoothstep(0.,1.3,abs(fract(z*90.)-.5)/fwidth(z*90.));k=mix(k,vec3(.2,.45,.7),w*.4);}
+float muc=mix(-.1,1.02,p),may=fb(u*vec2(r.x/r.y,1.)*3.+vec2(t*.03,p*1.4));float a=smoothstep(.0,.16,muc-z+(may-.5)*.42)*step(.03,p);
+vec3 mm=mix(vec3(.80,.87,.95),vec3(1.),smoothstep(.25,.62,may+(muc-z)*.12));k=mix(k,mm,a*.96);o=vec4(k,1);}`;
+let u={},p=0,mx=.2,my=.9,ld=0;
+if(g){const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(x));return x},P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,`#version 300 es
+void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}`));g.attachShader(P,sh(g.FRAGMENT_SHADER,F));g.linkProgram(P);g.useProgram(P);for(const k of'rptm')u[k]=g.getUniformLocation(P,k)}
+const D0=d.getAttribute('d');const co=()=>{let i=0;d.setAttribute('d',D0.replace(/\d+/g,n=>(n/1000*(i++%2?innerHeight:innerWidth)).toFixed(1)));const s=Math.min(devicePixelRatio,1.5);c.width=innerWidth*s;c.height=innerHeight*s;ld=0};
+function ve(t){requestAnimationFrame(ve);if(document.hidden)return;const q=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),cu=p;p+=(q-p)*(im?1:.1);const le=q<.8?q/.8:1-(q-.8)/.2*.12;const m=420+2220*le;kim.textContent=Math.round(m/10)*10+' m';kim.style.bottom=le*100+'%';d.style.strokeDasharray='1 1';d.style.strokeDashoffset=1-Math.min(1,q/.8);
+ if(!g||(t-ld<40&&Math.abs(cu-p)<.0004)||(im&&ld&&Math.abs(cu-p)<.0001))return;ld=t;g.viewport(0,0,c.width,c.height);g.uniform2f(u.r,c.width,c.height);g.uniform1f(u.p,p*.86);g.uniform1f(u.t,im?0:t/1000);g.uniform2f(u.m,mx,my);g.drawArrays(g.TRIANGLES,0,3)}
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=1-e.clientY/innerHeight;ld=im?0:ld});addEventListener('resize',co);co();requestAnimationFrame(ve);
+</script></body></html>

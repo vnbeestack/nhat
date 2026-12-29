@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiệm trà Hai Mươi Ngăn</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/phudu/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bitter/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--vang:#f2bd4a;--xanh:#3f7f68;--dam:#28594a;--sau:#17372d;--dong:#e3b65b;--nau:#43210f}
+body{font:500 17px/1.5 'Bitter Variable',serif;background:linear-gradient(var(--vang) 0 76vh,#a5432b 76vh);background-attachment:fixed;color:var(--nau);min-height:100dvh}
+.trang{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,64px);padding:clamp(20px,3vw,44px) clamp(16px,4vw,60px) 60px;max-width:1500px;margin:auto}
+h1{font:800 clamp(36px,5.2vw,78px)/1 'Phudu Variable';margin-bottom:10px}.gt{max-width:52ch;margin-bottom:28px}
+.tu{background:var(--dam);padding:16px;border-radius:6px 6px 0 0;box-shadow:0 0 0 8px var(--xanh),0 -14px 0 8px #336b57;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;perspective:1100px;position:relative}
+.tu:after{content:"";position:absolute;top:calc(100% + 8px);left:0;right:0;height:26px;background:linear-gradient(90deg,var(--sau) 34px,#0000 34px calc(100% - 34px),var(--sau) 0)}
+.ngan{position:relative;aspect-ratio:1.32;background:var(--sau);border-radius:3px;transform-style:preserve-3d}
+.mat{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;background:var(--xanh);border-radius:3px;box-shadow:inset 0 0 0 2px #5a9d84,inset 0 0 0 9px var(--xanh),inset 0 0 0 11px #316654;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:transform .5s cubic-bezier(.3,1.2,.5,1);transform-origin:50% 100%}
+.mat span{background:#fbf2d8;color:var(--nau);font:700 clamp(13px,1.25vw,19px)/1.1 'Phudu Variable';padding:6px 9px;text-align:center;border:2px solid var(--dong);max-width:86%}
+.mat i{width:26px;height:15px;border:4px solid var(--dong);border-top-width:6px;border-radius:0 0 16px 16px}
+.mat:hover{transform:translateZ(16px)}.mat:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.ngan.mo .mat{transform:translateY(52%) translateZ(60px) rotateX(-12deg) scaleY(.46)}.ngan.mo{z-index:2}
+.ruot{position:absolute;inset:5px;overflow:hidden;background:#6b3b1c;box-shadow:inset 0 10px 16px #0008;visibility:hidden}.ngan.mo .ruot{visibility:visible}
+.ruot svg{width:100%;height:100%}
+.quay{position:sticky;top:24px;align-self:start;background:#fbf2d8;padding:24px 24px 28px;border-radius:4px;box-shadow:10px 12px 0 #0002}
+.quay h2{font:700 27px/1.1 'Phudu Variable'}.am{display:block;width:100%;margin:6px 0 12px}
+#nuoc{transition:fill .6s}
+.quay ul{list-style:none;padding:0;min-height:104px}.quay li{display:flex;justify-content:space-between;border-bottom:1px solid #d9c391;padding:7px 0}
+.quay li button{all:unset;cursor:pointer;text-decoration:underline;font-size:15px}.quay li button:focus-visible{outline:2px solid}
+.mua{font:700 20px 'Phudu Variable';width:100%;border:0;background:#a5321f;color:#fff;padding:15px;border-radius:4px;margin-top:16px;cursor:pointer}.mua:disabled{background:#d9c9a1;color:#6d5a35;cursor:default}.mua:focus-visible{outline:3px solid var(--nau);outline-offset:3px}
+.duoi{grid-column:1/-1;color:#fff5dc;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 60px;background:#7d2c1a;padding:32px;margin-top:20px}.duoi h3{font:700 24px 'Phudu Variable';margin-bottom:6px}
+@media(max-width:1000px){.trang{grid-template-columns:minmax(0,1fr)}.quay{position:static}}
+@media(max-width:640px){.tu{grid-template-columns:repeat(3,1fr);padding:10px;gap:7px}.ngan{aspect-ratio:1.05}.mat span{font-size:14px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="trang"><main><h1>Tiệm trà Hai Mươi Ngăn</h1><p class="gt">Kéo một ngăn để bốc vào ấm, bấm lần nữa để trả lại. Mỗi ấm chứa tối đa bốn vị.</p><div class="tu" id="tu"></div></main>
+<aside class="quay" aria-live="polite"><h2 id="ten">Ấm còn trống</h2>
+<svg class="am" viewBox="0 0 300 190" aria-hidden="true"><path d="M222 78q52-8 46 34t-62 36" fill="none" stroke="#fff" stroke-width="15"/><path d="M222 78q52-8 46 34t-62 36" fill="none" stroke="#28594a" stroke-width="3"/><path d="M50 56H226Q226 164 138 168Q50 164 50 56Z" fill="#fff" stroke="#28594a" stroke-width="3"/><ellipse cx="138" cy="56" rx="88" ry="21" fill="#e9f3ef" stroke="#28594a" stroke-width="3"/><ellipse id="nuoc" cx="138" cy="60" rx="76" ry="15" fill="#dfeaf0"/><g id="noi"></g><path d="M78 108q18-18 34 0t34 0t34 0t24 0" fill="none" stroke="#3a6fb5" stroke-width="5"/><ellipse cx="138" cy="177" rx="104" ry="9" fill="#28594a"/></svg>
+<ul id="ds"></ul><button class="mua" id="mua" disabled>Chọn ít nhất hai vị</button></aside>
+<section class="duoi"><div><h3>Cách pha</h3><p>Một gói 12 gam, nước vừa sôi, đậy nắp 6 phút. Hãm được ba lần nước.</p></div><div><h3>Ghé tiệm</h3><p>45 phố Hàng Lá, mở 8:00 đến 20:00. Đến tiệm thì được ngửi từng ngăn.</p></div><div><h3>Giao hàng</h3><p>Gói trong ngày, gửi toàn quốc. Đơn từ 300.000 đ không tính tiền gửi.</p></div></section></div>
+<script>
+// tên, màu nước, giá (nghìn), dáng nguyên liệu, màu nguyên liệu
+const N=[['Cúc vàng','#f0b429',18,'hoa','#ffce3a'],['Hoa nhài','#e8e0a0',22,'hoa','#fffbe8'],['Atiso đỏ','#b3123a',15,'canh','#a30f35'],['Gừng khô','#d9a441',10,'lat','#e6c07a'],['Quế','#a8551f',12,'que','#8f4a22'],['Hồi','#8a4b20',14,'sao','#6d3214'],['Sả','#cfd06a',8,'que','#d8d98c'],['Bạc hà','#7fae5a',10,'la','#4d9450'],['Táo đỏ','#9c3a1c',16,'tron','#9a2418'],['Kỷ tử','#d9531e',20,'hat','#e2491c'],['Long nhãn','#a8702a',24,'tron','#b98334'],['Cam thảo','#cfa640',12,'lat','#e5c565'],['Đậu biếc','#2f4fc0',18,'canh','#3654d6'],['Sen khô','#c9a56a',26,'canh','#f0c9c4'],['Vỏ cam','#eb8a1f',9,'canh','#f08a1c'],['Trà xanh','#a7b545',20,'la','#52733a'],['Hồng trà','#a83c14',20,'que','#4a2413'],['Gạo rang','#b98a4a',8,'hat','#dcb679'],['Lá dứa','#8fbf4f',7,'la','#5fa646'],['Hoa hồng','#d98295',28,'hoa','#e0607d']];
+const D={hoa:c=>[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-7" rx="4.4" ry="7.5" fill="${c}" stroke="#0002" transform="rotate(${a})"/>`).join('')+'<circle r="3.6" fill="#c9791a"/>',canh:c=>`<path d="M0-11Q12-2 0 12Q-9 0 0-11Z" fill="${c}" stroke="#0003"/>`,lat:c=>`<ellipse rx="11" ry="8" fill="${c}" stroke="#0003" stroke-width="2"/><ellipse rx="5" ry="3.4" fill="none" stroke="#0002"/>`,que:c=>`<rect x="-15" y="-2.8" width="30" height="5.6" rx="2" fill="${c}" stroke="#0003"/>`,sao:c=>[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 0L-3.5-8L0-15L3.5-8Z" fill="${c}" stroke="#0004" transform="rotate(${a})"/>`).join(''),la:c=>`<path d="M-13 0Q0-11 13 0Q0 11-13 0ZM-13 0H13" fill="${c}" stroke="#0004"/>`,tron:c=>`<ellipse rx="10" ry="8" fill="${c}" stroke="#0004"/><path d="M-5-3q5-3 10 1" stroke="#fff6" fill="none" stroke-width="2"/>`,hat:c=>`<ellipse rx="6.5" ry="3.6" fill="${c}" stroke="#0003"/>`};
+let h=3;const r=()=>(h=h*16807%2147483647)/2147483647,$=i=>document.getElementById(i);let chon=[];
+N.forEach((n,i)=>{const d=document.createElement('div');d.className='ngan';let s='';for(let j=0;j<(n[3]==='hat'?110:48);j++)s+=`<g transform="translate(${r()*160|0} ${r()*110|0}) rotate(${r()*360|0})">${D[n[3]](n[4])}</g>`;d.innerHTML=`<div class="ruot"><svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${s}</svg></div><button class="mat" aria-pressed="false"><span>${n[0]}</span><i></i></button>`;d.lastChild.onclick=()=>boc(i);$('tu').append(d)});
+function boc(i){if(chon.includes(i))chon=chon.filter(x=>x!==i);else{chon.push(i);if(chon.length>4)chon.shift()}ve()}
+function ve(){[...$('tu').children].forEach((d,i)=>{const m=chon.includes(i);d.classList.toggle('mo',m);d.lastChild.setAttribute('aria-pressed',m)});
+let m='#dfeaf0';chon.forEach((i,k)=>m=k?`color-mix(in oklab,${m} ${100*k/(k+1)}%,${N[i][1]})`:N[i][1]);$('nuoc').style.fill=m;
+$('noi').innerHTML=chon.flatMap((i,k)=>[0,1].map(j=>`<g transform="translate(${88+k*28+j*14} ${56+(j*2-1)*5}) scale(.62) rotate(${k*50+j*80})">${D[N[i][3]](N[i][4])}</g>`)).join('');
+$('ten').textContent=chon.length?chon.length<2?N[chon[0]][0]+' một mình':N[chon[0]][0]+' và '+N[chon.at(-1)][0].toLowerCase()+(chon.length>2?`, thêm ${chon.length-2} vị`:''):'Ấm còn trống';
+$('ds').innerHTML='';chon.forEach(i=>{const l=document.createElement('li');l.innerHTML=`<span>${N[i][0]}</span><span>${N[i][2]}.000 đ &nbsp;<button>Trả lại</button></span>`;l.querySelector('button').onclick=()=>boc(i);$('ds').append(l)});
+const t=chon.reduce((a,i)=>a+N[i][2],0),b=$('mua');b.disabled=chon.length<2;b.textContent=chon.length<2?'Chọn ít nhất hai vị':`Gói ấm này, ${t}.000 đ`;b.onclick=()=>{b.textContent='Đã gói xong, chờ bạn ở quầy'}}
+chon=[0,9,12];ve();
+</script></body></html>

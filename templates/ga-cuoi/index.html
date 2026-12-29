@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ga Cuối, nhà nghỉ cạnh đường tàu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/big-shoulders/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/wdth.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--tuong:#0e4a43;--gach:#135a51;--men:#f3efdc;--vang:#ffc42e;--o:#1b1d1c}
+body{min-height:100dvh;font-family:'Archivo Variable',sans-serif;color:var(--men);background:var(--tuong);
+ background-image:linear-gradient(#0b3d37 2px,transparent 2px),linear-gradient(90deg,#0b3d37 2px,transparent 2px);background-size:96px 48px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px clamp(16px,4vw,56px);position:relative;z-index:1}
+.bien{background:var(--men);color:var(--tuong);font-stretch:125%;font-weight:800;font-size:clamp(20px,2.4vw,32px);padding:8px 20px 10px;border-radius:6px;box-shadow:inset 0 0 0 3px var(--men),inset 0 0 0 5px var(--tuong)}
+.gio{font-size:clamp(18px,2vw,26px);font-weight:600;font-variant-numeric:tabular-nums}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(10px,4vw,56px)}
+.khung{background:#0c0e0d;padding:clamp(8px,1.4vw,20px);border-radius:10px;box-shadow:0 22px 0 -8px #082e2a,0 0 0 4px #2c302e;position:relative}
+.khung:before,.khung:after{content:"";position:absolute;bottom:100%;width:8px;height:60vh;background:#0c0e0d}
+.khung:before{left:30%}.khung:after{right:30%}
+.hang{display:grid;grid-template-columns:repeat(var(--cot),1fr);gap:clamp(1px,.16vw,3px);width:100%;border:0;background:none;padding:clamp(1px,.2vw,3px) 0;color:inherit;font:inherit}
+button.hang{cursor:pointer}
+button.hang:hover .la,button.hang:focus-visible .la{background:#3a3d3b}
+button.hang:focus-visible{outline:3px solid var(--vang);outline-offset:1px}
+.la{background:linear-gradient(#262928 49%,#050606 49%,#050606 52%,var(--o) 52%);aspect-ratio:5/8;display:grid;place-items:center;border-radius:2px;font:600 calc(var(--rong)*.92)/1 'Big Shoulders Variable','Archivo Variable',sans-serif;color:var(--men);padding-top:14%;overflow:hidden;user-select:none}
+.la.v{color:var(--vang)}
+nav{display:flex;flex-wrap:wrap;gap:10px;padding:44px clamp(16px,4vw,56px) 26px;align-items:center}
+nav button{font:inherit;font-weight:650;font-size:16px;padding:12px 20px;border:0;border-radius:6px;background:var(--gach);color:var(--men);cursor:pointer}
+nav button[aria-current=true]{background:var(--vang);color:#14302c}
+nav button:focus-visible{outline:3px solid var(--men);outline-offset:2px}
+nav p{margin-left:auto;max-width:44ch;font-size:15px;line-height:1.5}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){nav p{margin:8px 0 0}nav button{padding:12px 15px}}
+</style></head><body>
+<header><div class="bien">Ga Cuối</div><div class="gio" id="gio"></div></header>
+<main><div class="khung" id="bang"></div><div class="an" aria-live="polite" id="doc"></div></main>
+<nav id="nav"></nav>
+<script>
+const CH=[["06:10","Đèo Sương","1",["Đèo Sương","Tàu chậm 3 tiếng, ngồi bên trái để thấy biển.","Đêm ngủ nhà gỗ ở cuối ga, có bếp củi.","2 ngày 1 đêm","1.450.000 đ một người"]],
+["08:45","Làng Chài Cũ","3",["Làng Chài Cũ","Đi thuyền thúng lúc 5 giờ sáng với chú Bảy.","Trưa ăn ở nhà chú, có gì ăn nấy.","2 ngày 1 đêm","1.280.000 đ một người"]],
+["11:20","Đồi Chè Gió","2",["Đồi Chè Gió","Hái chè buổi sớm, sao chè buổi chiều.","Mang về đúng phần chè bạn đã hái.","1 ngày","690.000 đ một người"]],
+["14:05","Hồ Không Sóng","1",["Hồ Không Sóng","Chèo kayak, cắm trại, tắt điện thoại.","Tối thứ bảy có đốt lửa bên hồ.","3 ngày 2 đêm","2.350.000 đ một người"]],
+["19:30","Phố Đèn Vàng","4",["Phố Đèn Vàng","Đi ăn đêm 6 quán không có trên bản đồ.","Đoàn tối đa 8 người, đi bộ 3 cây số.","1 đêm","520.000 đ một người"]]];
+const $=s=>document.querySelector(s),bang=$('#bang'),im=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cot=0,o=[],trang='chuyen';const HANG=9,KT='ABCDEGHIKLMNOPQRSTUVXY0123456789ĐÊÔƠƯ';
+const wrap=(s,n)=>{const r=[];let d='';for(const w of s.split(' ')){if((d+' '+w).trim().length>n){r.push(d);d=w}else d=(d+' '+w).trim()}r.push(d);return r};
+function noidung(){
+ const hep=cot<24;
+ if(trang==='chuyen')return[{t:hep?'Giờ   Điểm đến':'Giờ    Điểm đến'.padEnd(cot-4)+'Ray',v:1},...CH.map((c,i)=>({t:hep?c[0]+' '+c[1]:(c[0]+'  '+c[1]).padEnd(cot-2)+c[2],go:i})),{t:''},...wrap('Chọn một chuyến để xem',cot).map(t=>({t,v:1}))];
+ if(trang==='phong')return['Phòng nhà ga','','Toa giường tầng 180.000 đ','Phòng trưởng ga 650.000 đ','Căn gác xép 480.000 đ','','Nhận phòng từ 14:00'].flatMap((s,i)=>wrap(s,cot).map(t=>({t,v:i===0})));
+ if(trang==='den')return['Đường đến ga','','Số 1 đường Ray Cũ','cách bến xe 900 mét','Gọi 0900 000 000','','Có người đón từ 5:00 đến 23:00'].flatMap((s,i)=>wrap(s,cot).map(t=>({t,v:i===0})));
+ return CH[trang][3].flatMap((s,i)=>wrap(s,cot).map(t=>({t,v:i===0||i===4})));
+}
+function dung(){const w=innerWidth;const n=w<560?20:w<900?26:34;if(n===cot)return size();cot=n;bang.style.setProperty('--cot',n);bang.innerHTML='';o=[];
+ for(let h=0;h<HANG;h++){const d=document.createElement('button');d.className='hang';o.push([]);for(let c=0;c<n;c++){const s=document.createElement('span');s.className='la';s.setAttribute('aria-hidden','true');s.textContent=' ';d.append(s);o[h].push(s)}bang.append(d)}size();ve()}
+function size(){const l=o[0]?.[0];if(l)bang.style.setProperty('--rong',l.clientWidth*1.25+'px')}
+function lat(el,ch,v,tre){el.dataset.d=ch+v;const xong=()=>{el.textContent=ch;el.classList.toggle('v',!!v)};
+ if(im)return xong();if(el.textContent===ch&&el.classList.contains('v')===!!v)return;
+ let k=3+Math.random()*5|0;const buoc=()=>{if(el.dataset.d!==ch+v)return;const het=k--<=0||ch===' ';if(het)xong();else el.textContent=KT[Math.random()*KT.length|0];
+ el.animate([{transform:'scaleY(.25)',filter:'brightness(1.7)'},{transform:'none',filter:'none'}],{duration:65});if(!het)setTimeout(buoc,65)};setTimeout(buoc,tre)}
+function ve(){const nd=noidung();for(let h=0;h<HANG;h++){const r=nd[h]||{t:''},b=bang.children[h],tx=r.t.toLocaleUpperCase('vi').padEnd(cot);
+ const bam=r.go!==undefined;b.tabIndex=bam?0:-1;b.style.pointerEvents=bam?'':'none';b.setAttribute('aria-label',r.t.trim()||'trống');b.onclick=bam?()=>di(r.go):null;
+ for(let c=0;c<cot;c++)lat(o[h][c],tx[c]||' ',r.v?1:0,h*45+c*14)}
+ $('#doc').textContent=nd.map(r=>r.t).join('. ');
+ $('#nav').innerHTML='';for(const[k,t]of[['chuyen','Các chuyến'],['phong','Phòng nghỉ'],['den','Đường đến']]){const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-current',trang===k||(k==='chuyen'&&typeof trang==='number'));b.onclick=()=>di(k);$('#nav').append(b)}
+ const p=document.createElement('p');p.textContent=typeof trang==='number'?'Gọi 0900 000 000 trước giờ tàu một ngày để giữ chỗ.':'Nhà nghỉ 11 phòng trong một ga xép đã ngừng đón tàu từ năm 1989.';$('#nav').append(p)}
+function di(t){trang=t;ve()}
+const dh=()=>$('#gio').textContent=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});dh();setInterval(dh,5000);
+addEventListener('resize',dung);dung();document.fonts?.ready.then(size);
+</script></body></html>

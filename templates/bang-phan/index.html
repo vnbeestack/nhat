@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lớp toán cô Hạnh</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/patrick-hand/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 22px/1.4 'Patrick Hand',cursive;background:#f3d9a4;color:#4a2a12;height:100dvh;display:flex;flex-direction:column;padding:clamp(8px,1.4vw,20px);gap:0;overflow:hidden}
+.bang{flex:1;position:relative;border:clamp(10px,1.3vw,18px) solid #a9672f;border-bottom-width:12px;background:radial-gradient(120% 90% at 30% 20%,#3b6f5b,#264d3f);overflow:hidden;touch-action:none;cursor:crosshair;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.khay{background:#8a4f20;box-shadow:inset 0 8px 0 #a9672f;padding:18px clamp(10px,2vw,28px) 12px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.phan{width:62px;height:20px;border:0;border-radius:4px;background:var(--c);cursor:pointer;box-shadow:inset -8px 0 0 #0002;transition:translate .15s}.phan[aria-pressed=true]{translate:0 -9px;box-shadow:inset -8px 0 0 #0002,0 9px 0 -3px #0004}
+.lau{font:inherit;border:0;background:#c9473c;color:#fff;padding:6px 20px;cursor:pointer;border-bottom:9px solid #f0e2c8}
+.bai{display:flex;gap:2px 4px;margin-left:auto;flex-wrap:wrap}.bai button{font:inherit;background:none;border:0;color:#ffeecb;padding:4px 12px;cursor:pointer}.bai [aria-pressed=true]{background:#ffeecb;color:#6b3a12}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#khan{position:absolute;width:150px;height:74px;background:#c9473c;border-bottom:16px solid #f0e2c8;left:0;top:0;translate:-300px 0;border-radius:4px;pointer-events:none}
+.tl{position:absolute;right:3%;bottom:4%;display:flex;gap:10px;align-items:center;z-index:2}.tl input{font:inherit;width:120px;background:#ffffff1c;border:0;border-bottom:3px dashed #fff;color:#fff;padding:6px 10px}.tl input::placeholder{color:#e3efe8}.tl button{font:inherit;background:#ffe27a;color:#3a2a00;border:0;padding:8px 18px;cursor:pointer}
+@media(max-width:640px){.bai{margin:0}.phan{width:44px}body{font-size:19px}}
+</style></head><body><h1 class="an">Lớp toán cô Hạnh</h1>
+<div class="bang" id="b"><canvas id="n"></canvas><canvas id="v" aria-hidden="true"></canvas><div id="khan"></div><form class="tl" id="tl"><input id="da" inputmode="numeric" placeholder="Đáp án" aria-label="Đáp án"><button>Thưa cô</button></form></div>
+<div class="khay"><span id="ph" style="display:flex;gap:10px"></span><button class="lau" id="lau">Lau bảng</button><div class="bai" id="bai"></div></div><p class="an" id="doc" aria-live="polite"></p>
+<script>
+const $=i=>document.getElementById(i),b=$('b'),n=$('n'),v=$('v'),X=n.getContext('2d'),Y=v.getContext('2d'),im=matchMedia('(prefers-reduced-motion:reduce)').matches,T='#f6f7ef',V='#ffe27a',H='#ffb3b8',L='#a9dcf5';
+// Bài: dòng chữ [cỡ, màu, chữ], hình [màu, các điểm 0..1], đáp án
+const tg=[[V,[[.5,.08],[.06,.94],[.94,.94],[.5,.08]]],[V,[[.5,.08],[.35,.94]]],[V,[[.5,.08],[.65,.94]]],[H,[[.28,.5],[.72,.5]]]];
+const BAI=[{t:'Mở lớp',d:[[1.75,T,'Lớp toán cô Hạnh'],[.9,V,'Lớp 6 đến lớp 9, mỗi lớp 12 bạn'],[.85,T,'Khỏi học thuộc. Vẽ ra là hiểu.'],[.85,H,'Thử luôn: có mấy hình tam giác?']],h:tg,a:12,g:'Mỗi tầng đếm được 6: nhỏ 3, ghép đôi 2, cả tầng 1. Có 2 tầng đi từ đỉnh, vậy 6 × 2 = 12.'},
+{t:'Diện tích',d:[[1.5,T,'Cắt rồi ghép'],[.9,L,'Hình bình hành đáy 8, cao 5'],[.85,T,'Cắt góc trái, dán sang phải,'],[.85,H,'diện tích bằng bao nhiêu?']],h:[[L,[[.25,.2],[.98,.2],[.75,.85],[.02,.85],[.25,.2]]],[H,[[.25,.2],[.25,.85]]],[H,[[.98,.2],[.98,.85],[.75,.85]]]],a:40,g:'Ghép lại thành hình chữ nhật 8 × 5 = 40.'},
+{t:'Tổng nhanh',d:[[1.5,T,'1 + 2 + 3 + … + 20'],[.9,V,'Đừng cộng từng số vội'],[.85,T,'Bắt cặp đầu với cuối,'],[.85,H,'mỗi cặp bằng 21. Vậy tổng là?']],h:[...Array(5)].flatMap((_,i)=>[[i%2?V:L,Array.from({length:13},(_,k)=>{const a=k/12*Math.PI;return[.5-Math.cos(a)*(.48-i*.095),.82-Math.sin(a)*(.66-i*.13)]})]]),a:210,g:'10 cặp, mỗi cặp 21, nên 10 × 21 = 210.'},
+{t:'Lịch học',d:[[1.5,T,'Lịch và học phí'],[.9,V,'Lớp 6, 7: tối thứ 2, thứ 5'],[.9,L,'Lớp 8, 9: tối thứ 3, thứ 6'],[.9,T,'18:30 đến 20:00, 900.000 đ một tháng'],[.9,H,'Học thử hai buổi, gọi 0900 000 000'],[.85,T,'Số 4 ngõ Trường Cũ, có chỗ để xe']],h:[]}];
+let W,Hh,D,mau=T,i=0,ma=0;const F=()=>Math.min(W*.043,Hh*.078,46);
+function co(){D=Math.min(devicePixelRatio,2);W=b.clientWidth;Hh=b.clientHeight;for(const c of[n,v]){c.width=W*D;c.height=Hh*D;c.getContext('2d').setTransform(D,0,0,D,0,0)}viet(1)}
+function net(c,x0,y0,x1,y1,m,w=4.5){const d=Math.hypot(x1-x0,y1-y0),k=Math.max(1,d/1.3|0);c.fillStyle=m;for(let j=0;j<=k;j++){const x=x0+(x1-x0)*j/k,y=y0+(y1-y0)*j/k;for(let q=0;q<5;q++){const s=Math.random()*1.7+.4;c.globalAlpha=.35+Math.random()*.55;c.fillRect(x+(Math.random()-.5)*w,y+(Math.random()-.5)*w,s,s)}}c.globalAlpha=1}
+function hat(x,y,w,h){X.globalCompositeOperation='destination-out';for(let k=0;k<w*h/26;k++){X.globalAlpha=Math.random()*.6;X.fillRect(x+Math.random()*w,y+Math.random()*h,Math.random()*2.2,Math.random()*1.4)}X.globalAlpha=1;X.globalCompositeOperation='source-over'}
+async function viet(ngay){const lan=++ma,q=BAI[i],f=F(),hep=W<700;X.clearRect(0,0,W,Hh);$('tl').style.display=q.a?'':'none';$('da').value='';$('doc').textContent=q.d.map(d=>d[2]).join('. ');let y=f*2.3;const x0=W*.05;X.textBaseline='alphabetic';const cho=ms=>ngay||im?0:new Promise(r=>setTimeout(r,ms));
+ for(const[s,m,t]of q.d){let co=f*s;X.font=`${co}px "Patrick Hand"`;const mw=hep||!q.h.length?W*.9:W*.56;while(X.measureText(t).width>mw){co*=.94;X.font=`${co}px "Patrick Hand"`}const w=X.measureText(t).width;const k=ngay||im?1:Math.max(6,t.length*.7|0);for(let j=0;j<k;j++){if(lan!==ma)return;X.save();X.beginPath();X.rect(x0+w*j/k-1,y-co*1.2,w/k+2,co*1.7);X.clip();X.font=`${co}px "Patrick Hand"`;X.fillStyle=m;X.fillText(t,x0,y);hat(x0+w*j/k,y-co*1.2,w/k,co*1.7);X.restore();await cho(16)}y+=co*(s>1?1.35:1.55)}
+ if(q.h.length){const s=hep?Math.min(W*.62,Hh*.4):Math.min(W*.31,Hh*.66),ox=hep?W*.18:W*.63,oy=hep?y-f*.5:Hh*.1;for(const[m,p]of q.h)for(let j=1;j<p.length;j++){if(lan!==ma)return;net(X,ox+p[j-1][0]*s,oy+p[j-1][1]*s,ox+p[j][0]*s,oy+p[j][1]*s,m,5);await cho(60)}}}
+function lau(sau){++ma;const k=$('khan'),t0=performance.now(),T0=im?1:850;const Z=[X,Y];let px=null;const b0=t=>{const p=Math.min(1,(t-t0)/T0),hg=4,z=p*hg,h=Math.min(hg-1,z|0),f=z-h,x=(h%2?1-f:f)*W,y=(h+.5)*Hh/hg;k.style.translate=`${x-75}px ${y-40}px`;for(const c of Z){c.globalCompositeOperation='destination-out';c.globalAlpha=.9;c.fillRect(px&&px[1]===h?Math.min(px[0],x)-90:x-90,h*Hh/hg-6,px&&px[1]===h?Math.abs(x-px[0])+180:180,Hh/hg+12);c.globalCompositeOperation='source-over';c.globalAlpha=1}px=[x,h];if(p<1)requestAnimationFrame(b0);else{k.style.translate='-300px 0';Z.forEach(c=>c.clearRect(0,0,W,Hh));sau()}};requestAnimationFrame(b0)}
+[T,V,H,L].forEach((m,k)=>{const e=document.createElement('button');e.className='phan';e.style.setProperty('--c',m);e.setAttribute('aria-label','Phấn '+['trắng','vàng','hồng','xanh'][k]);e.setAttribute('aria-pressed',!k);e.onclick=()=>{mau=m;[...$('ph').children].forEach(x=>x.setAttribute('aria-pressed',x===e))};$('ph').append(e)});
+const nb=()=>[...$('bai').children].forEach((x,k)=>x.setAttribute('aria-pressed',k===i));BAI.forEach((q,k)=>{const e=document.createElement('button');e.textContent=q.t;e.onclick=()=>{i=k;nb();lau(()=>viet())};$('bai').append(e)});nb();$('lau').onclick=()=>lau(()=>viet());
+let p;b.onpointerdown=e=>{if(e.target.closest('form'))return;const r=b.getBoundingClientRect();p=[e.clientX-r.left-b.clientLeft,e.clientY-r.top-b.clientTop];b.setPointerCapture(e.pointerId)};b.onpointermove=e=>{if(!p)return;const r=b.getBoundingClientRect(),q=[e.clientX-r.left-b.clientLeft,e.clientY-r.top-b.clientTop];net(Y,...p,...q,mau,6);p=q};b.onpointerup=b.onpointercancel=()=>p=null;
+$('tl').onsubmit=e=>{e.preventDefault();const q=BAI[i],d=+$('da').value===q.a,f=F()*.8;Y.clearRect(0,Hh*.74,W*.72,Hh*.26);Y.fillStyle=d?V:H;const c=d?'Đúng rồi! '+q.g:'Chưa đúng, vẽ ra đếm lại xem.';let s=f;Y.font=`${s}px "Patrick Hand"`;while(Y.measureText(c).width>W*.62&&s>13){s*=.95;Y.font=`${s}px "Patrick Hand"`}Y.fillText(c,W*.05,Hh*(W<700?.86:.93));$('doc').textContent=c};
+addEventListener('resize',co);(document.fonts?.load('40px "Patrick Hand"','Lớp toán ệ')||Promise.resolve()).finally(()=>{co();viet()});
+</script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hội Chữ 2027</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto-flex/standard.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--hong:#ff5fa2;--do:#8d0026}
+body{font:500 18px/1.5 'Roboto Flex Variable',sans-serif;background:var(--hong);color:var(--do)}
+.chu{height:100dvh;min-height:520px;padding:12px;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y}
+.dong{flex:1;display:flex;min-height:0;cursor:default;user-select:none}
+.k{flex:1 1 0;min-width:0;position:relative;overflow:visible}
+.k svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.k text{font-family:'Roboto Flex Variable';fill:var(--do)}
+.tin{display:flex;flex-wrap:wrap;gap:8px 48px;padding:12px 10px 4px;font-size:clamp(17px,1.6vw,23px);font-weight:750;justify-content:space-between}
+.tin a{color:inherit;text-underline-offset:4px}
+.ct{background:var(--do);color:#ffd3e4;padding:clamp(48px,8vw,110px) clamp(16px,4vw,60px)}
+.ct h2,.ve h2{font-size:clamp(40px,7vw,104px);line-height:1.08;font-weight:900;font-stretch:151%;letter-spacing:-.04em;margin-bottom:36px}
+details{border-top:3px solid var(--hong)}summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5.5em 1fr auto;gap:20px;align-items:baseline;padding:18px 0;font-size:clamp(22px,3.3vw,48px);line-height:1.2;font-weight:800;font-stretch:60%;transition:font-stretch .3s,color .3s}
+summary::-webkit-details-marker{display:none}summary span:first-child{font-size:.55em;font-stretch:100%}summary span:last-child{font-size:.5em;font-stretch:100%;font-weight:600}
+summary:hover,details[open] summary{font-stretch:125%;color:#fff}summary:focus-visible,a:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+details p{max-width:60ch;padding:0 0 28px;font-size:20px}
+.ve{padding:clamp(48px,8vw,110px) clamp(16px,4vw,60px)}.ve h2{margin-bottom:18px}.ve p{font-size:21px;max-width:48ch}
+.ve button{font:inherit;font-size:24px;font-weight:850;font-stretch:130%;background:var(--do);color:#fff;border:0;padding:20px 34px;margin-top:28px;cursor:pointer}
+@media(max-width:640px){summary{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<h1 class="chu" id="chu" aria-label="Hội Chữ, chữ biết né, 2027"></h1>
+<div class="tin"><span>14 và 15 tháng 3 năm 2027</span><span>Nhà in cũ, bến Vân Đồn</span><a href="#ve" id="mua">Lấy vé</a></div>
+<section class="ct"><h2>Chương trình</h2><div id="ct"></div></section>
+<section class="ve" id="ve"><h2>Lấy vé</h2><p>Vé hai ngày 480.000 đ, sinh viên 200.000 đ. Hội có 300 chỗ, ghế gỗ, nên mang theo áo khoác để lót.</p><button id="nut">Giữ một chỗ</button></section>
+<script>
+const D=['HỘI CHỮ','CHỮ BIẾT NÉ','2027'],W=document.getElementById('chu'),im=matchMedia('(prefers-reduced-motion:reduce)').matches,ks=[];let mx=.32,my=.3,co=0;
+D.forEach((t,y)=>{const d=document.createElement('div');d.className='dong';d.setAttribute('aria-hidden','true');const n=[...t];n.forEach((c,x)=>{if(c===' '){const g=document.createElement('div');g.style.flex='.28 1 0';d.append(g);return}const k=document.createElement('div');k.className='k';k.innerHTML=`<svg preserveAspectRatio="none"><text y="0">${c}</text></svg>`;d.append(k);ks.push({g:c==='I'?.42:1,k,s:k.firstChild,t:k.querySelector('text'),y,x,n:n.length,w:1})});W.append(d)});
+// Đo khung thật của từng con chữ ở ba độ rộng rồi kéo cho vừa ô
+let F={},H=[1,1,1];
+function moc(o){const tl=o.w;const wd=Math.max(25,Math.min(151,25+tl*62)),wg=Math.max(260,Math.min(1000,300+tl*330));return[Math.round(wd/6)*6,Math.round(wg/50)*50]}
+const cv=document.createElement('canvas').getContext('2d');
+function ve(){requestAnimationFrame(ve);if(!co&&!im)return;let dg=0;const hs=[0,1,2].map(y=>.72+1.15*Math.exp(-(((y+.5)/3-my)**2)*14));hs.forEach((h,y)=>{H[y]+=(h-H[y])*(im?1:.14);dg+=Math.abs(h-H[y]);W.children[y].style.flexGrow=H[y]});
+ for(const o of ks){const cx=(o.x+.5)/o.n,gan=Math.exp(-(((cx-mx)*o.n/2.2)**2)*.9)*Math.exp(-(((o.y+.5)/3-my)**2)*7),m=.62+gan*2.4;dg+=Math.abs(m-o.w);o.w+=(m-o.w)*(im?1:.14);o.k.style.flexGrow=o.w*o.g;const[wd,wg]=moc(o),key=wd+'/'+wg;
+  if(o.key!==key){o.key=key;o.t.style.fontVariationSettings=`"wdth" ${wd},"wght" ${wg},"opsz" 144`;const id=o.t.textContent+key;let b=F[id];if(!b){const r=o.t.getBBox();cv.font='100px sans-serif';b=F[id]=[r.x,r.width]}o.s.setAttribute('viewBox',`${b[0]} -102 ${b[1]} ${o.y===2?105:138}`)}}
+ if(im)co=0;else if(dg<.004)co=0}
+document.head.insertAdjacentHTML('beforeend','<style>.k text{font-size:100px}</style>');
+const di=e=>{const r=W.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;co=1};W.addEventListener('pointermove',di);W.addEventListener('pointerdown',di);
+(document.fonts?.load('900 100px "Roboto Flex Variable"','HỘIỮẾÉ27')||Promise.resolve()).finally(()=>{F={};ks.forEach(o=>o.key='');co=1});co=1;ve();
+document.getElementById('ct').innerHTML=[['Thứ bảy 9:00','Vì sao dấu hỏi hay bị cắt đầu','Lê Mực','Chuyện dấu tiếng Việt trên biển hiệu, và cách chọn khoảng dòng để dấu không đụng chữ dòng trên.'],['Thứ bảy 11:00','Khắc một chữ mất bao lâu','Trần Gỗ','Thợ khắc 71 tuổi làm trực tiếp một con chữ. Bạn được cầm đục thử ở cuối buổi.'],['Thứ bảy 15:00','Chữ trên xe tải','Phạm Sơn','300 tấm ảnh chữ vẽ tay trên thùng xe, sắp theo tuyến đường.'],['Chủ nhật 9:00','Phông chữ cho người mới biết đọc','Ngô Bút','Thử nghiệm với 40 em lớp một, và những chữ các em hay nhầm.'],['Chủ nhật 14:00','In áp phích của bạn','Cả hội','Mang theo một câu ngắn. Mỗi người ra về với một bản in còn ướt mực.']].map(a=>`<details name="ct"><summary><span>${a[0]}</span><span>${a[1]}</span><span>${a[2]}</span></summary><p>${a[3]}</p></details>`).join('');
+document.getElementById('nut').onclick=e=>e.target.textContent='Đã giữ một chỗ cho bạn';
+document.getElementById('mua').onclick=e=>{e.preventDefault();document.getElementById('ve').scrollIntoView({behavior:im?'auto':'smooth'})};
+</script></body></html>

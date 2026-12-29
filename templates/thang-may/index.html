@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tầng Lửng, xưởng kiến trúc</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/saira/wdth.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}body{font-family:'Saira Variable',sans-serif;color:var(--chu,#fff);background:#777}
+#phong{position:fixed;inset:0}#phong svg{width:100%;height:100%;display:block}
+#noi{position:fixed;left:clamp(20px,5vw,80px);top:clamp(24px,7vh,80px);max-width:min(60ch,calc(100vw - 180px));z-index:1}
+#noi h1{font-size:clamp(38px,7.4vw,112px);line-height:1.02;font-weight:700;font-stretch:75%;letter-spacing:-.015em;margin-bottom:18px;max-width:11ch;text-wrap:balance}
+#noi p{font-size:clamp(16px,1.35vw,20px);line-height:1.55;max-width:42ch;font-weight:500}
+#noi ul{list-style:none;padding:0;margin-top:18px;max-width:440px}#noi li{display:flex;justify-content:space-between;gap:20px;border-top:2px solid;padding:9px 0;font-weight:600}
+#noi a{color:inherit;font-weight:700;text-underline-offset:4px}
+.cua{position:fixed;top:0;bottom:0;width:50.2%;z-index:3;transition:transform .75s cubic-bezier(.65,0,.3,1);background:repeating-linear-gradient(90deg,#fff1 0 1px,#0000 1px 4px),linear-gradient(90deg,#9ba1a6,#c9ced1 35%,#aab0b4 70%,#8b9195)}
+.cua.t{left:0;transform:translateX(-101%);border-right:3px solid #5b6064}.cua.p{right:0;transform:translateX(101%);border-left:3px solid #5b6064}
+.dong .cua{transform:none}
+.bang{position:fixed;right:clamp(12px,2.4vw,36px);top:50%;translate:0 -50%;z-index:4;background:linear-gradient(100deg,#d5d9db,#aeb4b8);padding:14px;border-radius:12px;box-shadow:0 10px 30px #0005,inset 0 0 0 2px #fff6;display:grid;gap:10px;justify-items:center;color:#222}
+.so{background:#170b06;color:#ff7a2e;width:84px;padding:4px 0 6px;text-align:center;font-size:40px;font-weight:600;line-height:1.1;border-radius:6px;font-variant-numeric:tabular-nums}
+.bang button{width:52px;height:52px;border-radius:50%;border:3px solid #7d8387;background:#eceeef;font:700 19px 'Saira Variable';color:#26292b;cursor:pointer}
+.bang button[aria-current=true]{border-color:#ff6a1a;box-shadow:0 0 14px #ff6a1a;color:#c23d00}
+.bang button:focus-visible{outline:3px solid #0a49c9;outline-offset:3px}
+@media(max-width:640px){.bang{padding:9px;gap:7px}.bang button{width:44px;height:44px}.so{width:62px;font-size:28px}#noi{max-width:calc(100vw - 120px)}}
+@media(max-height:560px){.bang{grid-template-columns:1fr 1fr}.so{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.cua{transition-duration:.01s}}
+</style></head><body>
+<div id="phong" aria-hidden="true"></div><main id="noi" aria-live="polite"></main><div class="cua t"></div><div class="cua p"></div>
+<nav class="bang" aria-label="Chọn tầng"><div class="so" id="so"></div></nav>
+<script>
+// Mỗi tầng: màu trần, tường trái, tường sau, tường phải, sàn, màu chữ, đồ đạc, nội dung
+const T=[
+{n:'5',m:['#f7c9a0','#e8622c','#f27f3f','#d9521f','#7a2a14'],c:'#2b0d04',v:'mai',h:'<h1>Tầng Lửng</h1><p>Xưởng kiến trúc 9 người. Chúng tôi sửa nhà cũ, chen thêm một tầng vào chỗ người khác tưởng đã hết chỗ.</p><p style="margin-top:14px">Bạn đang ở sân thượng. Bấm số tầng để đi xuống.</p>'},
+{n:'4',m:['#16388a','#2456c7','#3f74e0','#1b45a6','#d9b48a'],c:'#fff',v:'nha',h:'<h1>Nhà ở</h1><ul><li>Nhà ống 2,8 mét <span>2025</span></li><li>Căn hộ xoay hướng <span>2024</span></li><li>Nhà cho bà và mèo <span>2023</span></li></ul>'},
+{n:'3',m:['#fff3b8','#f5c518','#ffd63d','#e0ae00','#5a5e63'],c:'#241c00',v:'ban',h:'<h1>Nơi làm việc</h1><ul><li>Xưởng in Lá Chì <span>640 m²</span></li><li>Văn phòng không cửa <span>210 m²</span></li><li>Trạm đọc ven kênh <span>45 m²</span></li></ul>'},
+{n:'2',m:['#eef0ee','#c9d3cc','#dde4df','#b5c2ba','#8a6f52'],c:'#17231c',v:'mohinh',h:'<h1>Xưởng mô hình</h1><p>Công trình nào cũng qua ba mô hình giấy trước khi có bản vẽ. Bạn cầm được, xoay được, và được quyền bóp méo.</p><p style="margin-top:14px">Từ buổi gặp đầu đến khi động thổ thường mất 5 đến 8 tháng.</p>'},
+{n:'1',m:['#7a1733','#b3264f','#cf3a66','#961b3f','#efe3d6'],c:'#fff',v:'sanh',h:'<h1>Sảnh, mời vào</h1><p>Xưởng ở số 12 ngõ Gạch Thẻ, mở cửa thứ hai đến thứ sáu.</p><p style="margin-top:14px"><a href="mailto:chao@vidu.vn">chao@vidu.vn</a><br>0900 000 000</p>'},
+{n:'B',m:['#3c4a4d','#22393b','#2d4b4d','#1a2d2f','#16201f'],c:'#d9fff4',v:'ham',h:'<h1>Hầm để đồ</h1><p>Những phương án bị loại nằm ở đây: cầu thang trượt, cửa sổ dưới sàn, phòng tắm trên cây. Chúng tôi vẫn thích chúng.</p>'}];
+const poly=(p,f)=>`<polygon points="${p}" fill="${f}"/>`,box=(x,y,w,h,d,a,b,c)=>poly(`${x},${y} ${x+d},${y-d*.5} ${x+w+d},${y-d*.5} ${x+w},${y}`,a)+poly(`${x+w},${y} ${x+w+d},${y-d*.5} ${x+w+d},${y+h-d*.5} ${x+w},${y+h}`,c)+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${b}"/>`;
+const V={
+mai:`<circle cx="905" cy="330" r="92" fill="#ffe2b0"/>`+[620,690,745,815,880,960,1010].map((x,i)=>`<rect x="${x}" y="${[420,380,440,400,455,410,430][i]}" width="${[58,44,60,52,70,40,60][i]}" height="250" fill="#a83a14"/>`).join('')+`<path d="M520 580H1080" stroke="#5c1c0b" stroke-width="10"/>`+Array.from({length:19},(_,i)=>`<path d="M${525+i*30} 580V650" stroke="#5c1c0b" stroke-width="4"/>`).join('')+box(660,740,210,46,60,'#ffb27a','#c2410f','#8d2c08'),
+nha:`<rect x="820" y="330" width="190" height="230" fill="#ffe9a8"/><path d="M915 330V560M820 440H1010" stroke="#1b45a6" stroke-width="9"/>`+box(600,680,300,90,90,'#ff9a76','#f2673c','#c9471f')+box(600,620,300,62,30,'#ffb397','#f2673c','#c9471f')+`<path d="M1090 280V690" stroke="#0d2359" stroke-width="7"/><path d="M1040 300L1060 230H1120L1140 300Z" fill="#fff"/><ellipse cx="1090" cy="696" rx="38" ry="9" fill="#0d2359"/><path d="M700 612q-6-34 22-36l6-14 9 12q38 4 40 38z" fill="#111d3c"/>`,
+ban:[0,1,2].map(i=>box(560+i*190,640+i*36,150,14,56,'#fff','#e9e4d2','#b5ad8f')+`<path d="M${572+i*190} ${654+i*36}v80M${698+i*190} ${654+i*36}v80" stroke="#241c00" stroke-width="7"/><rect x="${605+i*190}" y="${566+i*36}" width="80" height="54" rx="4" fill="#241c00"/>`).join('')+[610,800,990].map(x=>`<path d="M${x} 180V330" stroke="#241c00" stroke-width="4"/><path d="M${x-44} 366a44 44 0 0 1 88 0z" fill="#e5482f"/>`).join(''),
+mohinh:box(540,720,520,22,120,'#d9b98d','#a9845a','#7b5c3b')+box(620,600,80,100,40,'#fff','#f3f3ef','#cfd4cf')+box(720,540,70,160,40,'#fff','#ef6a4d','#b9402a')+box(820,640,130,60,40,'#fff','#f3f3ef','#cfd4cf')+box(850,590,60,50,30,'#fff','#ffd23d','#cc9f0c')+[0,1,2].map(i=>`<rect x="${820+i*85}" y="300" width="66" height="${90+i*18}" fill="#fff" stroke="#17231c" stroke-width="4"/>`).join(''),
+sanh:`<path d="M740 650V400a90 90 0 0 1 180 0V650Z" fill="#ffd9a0"/><path d="M780 650V420a50 50 0 0 1 100 0V650Z" fill="#7be0d0"/>`+box(960,700,230,110,60,'#ffd9a0','#5b1029','#3f0a1c')+`<path d="M560 730q-60-150-20-220q24 60 30 130q20-120 80-160q0 120-50 250z" fill="#1e7a5a"/><path d="M530 725h110l-16 90h-78z" fill="#ffd9a0"/>`,
+ham:[0,1,2].map(i=>`<rect x="${560+i*190}" y="250" width="34" height="440" fill="#122122"/>`).join('')+`<path d="M620 760h330l-30-62-50-52H730l-46 50-60 14z" fill="#e8b33a"/><path d="M744 662h54v36h-92zM812 662h50l34 36h-84z" fill="#16201f"/><circle cx="700" cy="764" r="34" fill="#0a1010"/><circle cx="880" cy="764" r="34" fill="#0a1010"/>`+box(1010,690,100,80,40,'#b98d5d','#94693c','#6b4926')+box(1030,630,70,56,30,'#b98d5d','#94693c','#6b4926')+`<path d="M600 215h560" stroke="#d9fff4" stroke-width="9"/>`};
+function phong(t){const[a,b,c,d,e]=t.m;return`<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">${poly('0,0 1440,0 1160,200 480,200',a)}${poly('0,0 480,200 480,650 0,900',b)}<rect x="479" y="199" width="682" height="452" fill="${c}"/>${poly('1440,0 1160,200 1160,650 1440,900',d)}${poly('480,650 1160,650 1440,900 0,900',e)}${V[t.v]}</svg>`}
+const $=s=>document.querySelector(s),b=$('.bang');let i=-1,ban=false;const im=matchMedia('(prefers-reduced-motion:reduce)').matches,ngu=ms=>new Promise(r=>setTimeout(r,im?0:ms));
+T.forEach((t,j)=>{const x=document.createElement('button');x.textContent=t.n;x.setAttribute('aria-label',t.n==='B'?'Tầng hầm':'Tầng '+t.n);x.onclick=()=>di(j);b.append(x)});
+function hien(j){i=j;const t=T[j];$('#phong').innerHTML=phong(t);$('#noi').innerHTML=t.h;document.body.style.setProperty('--chu',t.c);$('#so').textContent=t.n;b.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-current',k===j))}
+async function di(j){if(ban||j===i||j<0||j>=T.length)return;ban=true;document.body.classList.add('dong');b.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-current',k===j));await ngu(800);
+ for(let k=i;k!==j;){k+=j>k?1:-1;$('#so').textContent=T[k].n;$('.bang').animate([{translate:'0 -50%'},{translate:'0 calc(-50% + 3px)'},{translate:'0 -50%'}],180);await ngu(260)}
+ hien(j);document.body.classList.remove('dong');await ngu(800);ban=false}
+hien(0);
+addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>18)di(i+Math.sign(e.deltaY))},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowDown')di(i+1);if(e.key==='ArrowUp')di(i-1)});
+let y0;addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});addEventListener('touchend',e=>{const d=y0-e.changedTouches[0].clientY;if(Math.abs(d)>60)di(i+Math.sign(d))});
+</script></body></html>

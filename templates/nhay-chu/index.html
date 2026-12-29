@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xưởng game Ba Con Sâu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/paytone-one/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:700 18px/1.5 'Nunito Variable',sans-serif;background:#ff7a66;color:#241447;overflow-x:hidden}
+main{position:relative;padding:0 clamp(16px,5vw,80px) 0}
+section{min-height:96vh;padding:15vh 0 8vh;display:flex;flex-direction:column;justify-content:center}
+.b{font:400 clamp(44px,8.6vw,136px)/1 'Paytone One';letter-spacing:-.02em;display:flex;flex-wrap:wrap;gap:.62em .3em;align-items:end}
+.b span{display:block;line-height:1.02;border-bottom:.1em solid #241447;padding-bottom:.02em}
+.b span.k{color:#fff}.b.nho{font-size:clamp(30px,5vw,78px)}
+.b span:nth-child(3n+2){translate:0 .34em}.b span:nth-child(4n){translate:0 -.2em}
+.c{max-width:44ch;margin-top:9vh;font-size:20px}
+#nv{position:absolute;left:0;top:0;width:44px;height:52px;z-index:3;will-change:transform;pointer-events:none}
+.xu{position:absolute;width:30px;height:30px;border-radius:50%;background:#ffe14d;box-shadow:inset 0 0 0 5px #f2a900;z-index:2;transition:scale .25s,opacity .25s}.xu.an{scale:2;opacity:0}
+.hd{position:fixed;left:16px;top:14px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;right:16px}.hd b{font:400 24px 'Paytone One';margin-right:auto}.hd span{background:#241447;color:#fff;padding:8px 16px;border-radius:99px}
+.cua{background:#241447;color:#fff;padding:clamp(28px,5vw,60px);display:grid;gap:14px;justify-items:start}.cua h2{font:400 clamp(30px,4.6vw,66px)/1.1 'Paytone One'}.cua button{font:800 18px 'Nunito Variable';background:#4df0b8;color:#241447;border:0;padding:13px 20px;cursor:pointer}:focus-visible{outline:4px solid #fff;outline-offset:3px}.cua a{color:#ffe14d;font-size:24px}
+.nut{position:fixed;bottom:18px;left:16px;right:16px;display:none;justify-content:space-between;z-index:6;pointer-events:none}.nut div{display:flex;gap:12px}.nut button{pointer-events:auto;width:68px;height:68px;border-radius:50%;border:0;background:#241447;color:#fff;font:400 26px 'Paytone One';touch-action:none;user-select:none}
+.san{height:26px;background:#241447;margin:0 calc(-1*clamp(16px,5vw,80px))}
+@media(pointer:coarse){.nut{display:flex}}
+</style></head><body>
+<div class="hd"><b>Ba Con Sâu</b><span id="xu"></span></div>
+<main id="m"><section><h1 class="b"><span>Đừng</span><span>đọc</span><span class="k">nữa,</span><span>nhảy</span><span class="k">đi</span></h1><p class="c">Phím mũi tên để chạy và nhảy, bấm xuống để rơi qua bậc. Chúng tôi là ba người làm game nhỏ, và trang này cũng là một game nhỏ.</p></section>
+<section><h2 class="b nho"><span>Củ</span><span class="k">Cải</span><span>Bay</span><span>Đêm,</span><span class="k">2024</span></h2><p class="c">Củ cải trốn khỏi nồi canh. 40 màn, chơi một tay được, có trên điện thoại.</p></section>
+<section><h2 class="b nho"><span class="k">Thư</span><span>Viện</span><span>Biết</span><span class="k">Ngáy,</span><span>2026</span></h2><p class="c">Rón rén xếp lại sách mà không đánh thức toà nhà. Đang làm, cần người chơi thử.</p></section>
+<section><h2 class="b nho"><span>Còn</span><span class="k">bạn,</span><span>muốn</span><span>làm</span><span class="k">game gì?</span></h2></section>
+<div class="cua" id="cua"><h2 id="cuah">Cửa còn khoá</h2><p id="cuap">Nhặt đủ xu để mở. Hoặc cứ viết cho chúng tôi, không sao cả.</p><a href="mailto:sau@vidu.vn">sau@vidu.vn</a><button id="lai">Nhảy lại từ đầu trang</button></div><div class="san" data-bac></div>
+<svg id="nv" viewBox="0 0 44 52" aria-hidden="true"><g id="nvg"><path d="M6 44V22Q6 4 22 4T38 22V44Q34 50 30 44Q26 50 22 44Q18 50 14 44Q10 50 6 44Z" fill="#4df0b8" stroke="#241447" stroke-width="3.4"/><circle cx="19" cy="21" r="5.4" fill="#fff"/><circle cx="32" cy="21" r="5.4" fill="#fff"/><circle cx="21" cy="21" r="2.6" fill="#241447"/><circle cx="34" cy="21" r="2.6" fill="#241447"/><path d="M22 32q5 5 9 0" stroke="#241447" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></main>
+<div class="nut"><div><button data-k="ArrowLeft" aria-label="Sang trái">◀</button><button data-k="ArrowRight" aria-label="Sang phải">▶</button></div><button data-k="ArrowUp" aria-label="Nhảy">▲</button></div>
+<script>
+const $=i=>document.getElementById(i),m=$('m'),nv=$('nv'),P={},W=44,H=52,im=matchMedia('(prefers-reduced-motion:reduce)').matches;let B=[],x=0,y=0,vx=0,vy=0,dat=0,roi=0,bat=0,mat=1,xu=[],n=0,cuoi=0;
+function do_(){const r=m.getBoundingClientRect(),cu=xu.map(c=>c.lay);B=[...m.querySelectorAll('.b span,[data-bac],.cua')].map(e=>{const q=e.getBoundingClientRect(),chu=e.parentNode.classList.contains('b'),f=chu?parseFloat(getComputedStyle(e).fontSize):0;return{x:q.left-r.left,y:q.top-r.top+f*.2,w:q.width,chu}});
+ m.querySelectorAll('.xu').forEach(e=>e.remove());xu=B.filter((b,i)=>b.chu&&i%2===1).map((b,i)=>{const e=document.createElement('div');e.className='xu'+(cu[i]?' an':'');const c={x:b.x+b.w/2-15,y:b.y-74,e,lay:!!cu[i]};e.style.left=c.x+'px';e.style.top=c.y+'px';m.append(e);return c});dem()}
+function dem(){n=xu.filter(c=>c.lay).length;$('xu').textContent=`${n} trên ${xu.length} xu`;if(n===xu.length&&n){$('cuah').textContent='Cửa mở rồi!';$('cuap').textContent='Bạn nhảy giỏi đấy. Viết cho chúng tôi, kèm chữ "đủ xu", sẽ có quà.'}}
+function dau(){const b=B[0];x=b.x+20;y=b.y-H-90;vx=vy=0}
+$('lai').onclick=e=>{e.target.blur();dau();bat=1};
+const K={ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1,' ':1,a:1,d:1,w:1,s:1};
+addEventListener('keydown',e=>{if(e.target.closest('a')&&e.key===' ')return;if(K[e.key]){e.preventDefault();P[e.key]=1;bat=1}});addEventListener('keyup',e=>P[e.key]=0);addEventListener('blur',()=>{for(const k in P)P[k]=0});
+document.querySelectorAll('.nut button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();P[b.dataset.k]=1;bat=1};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>P[b.dataset.k]=0});
+function buoc(dt){const tr=P.ArrowLeft||P.a,ph=P.ArrowRight||P.d,len=P.ArrowUp||P[' ']||P.w,xg=P.ArrowDown||P.s,V=Math.max(330,Math.min(520,innerWidth*.4));vx+=(((ph?1:0)-(tr?1:0))*V-vx)*Math.min(1,dt*11);if(ph)mat=1;if(tr)mat=-1;
+ if(len&&dat){vy=-1010;dat=0}if(!len&&vy<-420)vy=-420;if(xg&&dat){roi=.18;dat=0}roi-=dt;vy=Math.min(1100,vy+2350*dt);const cu=y+H;x+=vx*dt;y+=vy*dt;dat=0;x=Math.max(0,Math.min(m.clientWidth-W,x));
+ if(vy>=0)for(const b of B)if(x+W-10>b.x&&x+10<b.x+b.w&&cu<=b.y+2&&y+H>=b.y&&(roi<=0||!b.chu)){y=b.y-H;vy=0;dat=1;break}
+ if(y>m.clientHeight)dau();for(const c of xu)if(!c.lay&&Math.hypot(c.x+15-x-W/2,c.y+15-y-H/2)<44){c.lay=true;c.e.classList.add('an');dem()}}
+function ve(t){requestAnimationFrame(ve);const dt=Math.min(.033,(t-cuoi)/1000||0);cuoi=t;buoc(dt/2);buoc(dt/2);const c=dat?Math.abs(vx)>40?Math.sin(t/55)*.07:0:vy<0?-.1:.06;nv.style.transform=`translate(${x}px,${y}px)`;$('nvg').setAttribute('transform',`translate(22 48) scale(${mat*(1+c)} ${1-c}) translate(-22 -48)`);
+ if(bat){const dich=y+m.offsetTop-innerHeight*.5,h=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,dich));scrollTo(0,im?h:scrollY+(h-scrollY)*.12)}}
+addEventListener('wheel',()=>bat=0,{passive:true});addEventListener('touchmove',()=>bat=0,{passive:true});addEventListener('resize',do_);do_();dau();(document.fonts?.ready||Promise.resolve()).then(()=>{do_();dau()});requestAnimationFrame(ve);
+</script></body></html>

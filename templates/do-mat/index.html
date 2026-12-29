@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kính Nheo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/rokkitt/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 20px/1.45 'Rokkitt Variable',serif;color:#0b0b0c;background:#fff;height:100dvh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.b{position:relative;overflow:hidden;touch-action:none;cursor:none}
+.l{position:absolute;inset:0;background:linear-gradient(90deg,#f4604f 0 16%,#fff 16% 84%,#35b66b 84%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2vh;font-weight:800;text-transform:uppercase;text-align:center;white-space:nowrap}
+.l.mo{filter:blur(var(--m));scale:1.03}
+.l.ro{clip-path:var(--c);background:linear-gradient(90deg,#f4604f 0 16%,#fffef4 16% 84%,#35b66b 84%)}
+.l i{position:absolute;font-style:normal;font-size:min(9vw,15vh);line-height:1.1}.l i:nth-of-type(1){left:0;width:16%;top:12%}.l i:nth-of-type(2){right:0;width:16%;top:12%}.l i:nth-of-type(3){left:0;width:16%;bottom:12%}.l i:nth-of-type(4){right:0;width:16%;bottom:12%}
+.d{line-height:1.06}.d1{font-size:min(27vh,21vw)}.d2{font-size:min(15.5vh,11vw);letter-spacing:.12em;margin-right:-.12em}.d3{font-size:min(9.6vh,6.4vw);letter-spacing:.16em}.d4{font-size:min(5.6vh,3.7vw);letter-spacing:.14em}.d5{font-size:min(3.4vh,2.7vw);letter-spacing:.09em}.d6{font-size:clamp(12px,2.1vh,19px);letter-spacing:.04em;white-space:normal;max-width:60%;line-height:1.3}
+#k{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;will-change:transform}
+footer{background:#0b0b0c;color:#fff;padding:18px clamp(16px,3vw,48px);display:flex;flex-wrap:wrap;gap:14px clamp(20px,3.4vw,56px);align-items:center}
+fieldset{border:0;padding:0;display:flex;gap:6px}legend{float:left;padding:0;margin-right:12px;align-self:center}
+.g{all:unset;cursor:pointer;padding:9px 13px;background:#2a2a2d}.g svg{display:block;width:74px;height:28px;overflow:visible}.g[aria-pressed=true]{background:#fff;color:#0b0b0c}
+label{display:flex;align-items:center;gap:14px}input{accent-color:#f4604f;width:clamp(110px,12vw,190px);height:32px}
+.gia{margin-left:auto;font-weight:700;font-size:23px}.dat{font:700 20px 'Rokkitt Variable';background:#35b66b;color:#06210f;border:0;padding:14px 22px 12px;cursor:pointer}:focus-visible{outline:3px solid #f4604f;outline-offset:3px}
+@media(max-width:700px){.l{background:linear-gradient(90deg,#f4604f 0 8%,#fff 8% 92%,#35b66b 92%)!important}.l i{display:none}.d1{font-size:29vw}.d2{font-size:15vw;letter-spacing:.04em}.d3{font-size:9.4vw;letter-spacing:.06em}.d4{font-size:5.6vw;letter-spacing:.05em}.d5{font-size:4.2vw}.d6{font-size:3.2vw;max-width:80%}footer{font-size:18px}.g svg{width:56px;height:22px}.gia{margin:0}}
+</style></head><body><main class="b" id="b" tabindex="0" aria-label="Bảng chữ, dùng phím mũi tên để đưa kính"><div class="l mo" id="mo"></div><div class="l ro" id="ro" aria-hidden="true"></div><svg id="k" aria-hidden="true"></svg></main>
+<footer><fieldset id="g"><legend>Gọng</legend></fieldset><label>Mắt mờ <input type="range" id="d" min="2" max="22" value="10"></label><span class="gia" id="gia" aria-live="polite"></span><button class="dat" id="dat">Đặt lịch đo mắt</button></footer>
+<script>
+const $=i=>document.getElementById(i),b=$('b'),im=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('mo').innerHTML=$('ro').innerHTML='<i>E</i><i>3</i><i>Ư</i><i>Ơ</i><h1 class="d d1">Nheo</h1><p class="d d2">mắt chi</p><p class="d d3">cho mỏi hả</p><p class="d d4">kính nheo đo miễn phí</p><p class="d d5">gọng từ 390.000 đ, lắp trong 40 phút</p><p class="d d6">17 phố Lồng Đèn, 9:00 đến 21:00. Đọc được dòng này không cần kính thì bạn về nhà ngủ tiếp đi.</p>';
+// Tròng tính theo đơn vị kính rộng 300, tâm tròng trái ở x = 80, phải ở x = 220
+const o=(cx,cy,rx,ry)=>`M${cx-rx} ${cy}A${rx} ${ry} 0 1 1 ${cx+rx} ${cy}A${rx} ${ry} 0 1 1 ${cx-rx} ${cy}Z`,vu=(x,y,w,h,r)=>`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
+const G=[['Trăng',o(80,60,56,56)+o(220,60,56,56),'M134 46Q150 30 166 46','#0b0b0c',9,'490.000 đ'],['Gạch',vu(20,14,118,88,14)+vu(162,14,118,88,14),'M138 38H162','#c23a1e',14,'390.000 đ'],['Mèo',"M8 4Q70 10 130 26Q144 60 120 90Q70 114 34 84Q14 56 8 4Z M292 4Q230 10 170 26Q156 60 180 90Q230 114 266 84Q286 56 292 4Z",'M132 34Q150 24 168 34','#6d2fb0',12,'560.000 đ']];
+let i=0,x=.5,y=.42,tx=x,ty=y,tay=0,cu='';const W=()=>Math.min(b.clientWidth*(innerWidth<700?.82:.46),620);
+const doi=(p,s,dx,dy)=>{let k=0;return p.replace(/([MLHVQAZ])([^MLHVQAZ]*)/g,(_,c,a)=>{const n=a.trim().split(/[\s,]+/).filter(Boolean).map(Number),X=v=>(v*s+dx).toFixed(1),Y=v=>(v*s+dy).toFixed(1);if(c==='Z')return'Z';if(c==='H')return'H'+X(n[0]);if(c==='V')return'V'+Y(n[0]);if(c==='A')return`A${n[0]*s} ${n[1]*s} ${n[2]} ${n[3]} ${n[4]} ${X(n[5])} ${Y(n[6])}`;return c+n.map((v,j)=>j%2?Y(v):X(v)).join(' ')})};
+function kinh(k){i=k;const g=G[k],w=W();$('k').setAttribute('viewBox','0 0 300 116');$('k').style.width=w+'px';$('k').style.height=w*116/300+'px';$('k').innerHTML=`<path d="${g[1]}" fill="#bfe9ff" fill-opacity=".12"/><path d="${g[1]}${g[2]}" fill="none" stroke="${g[3]}" stroke-width="${g[4]}" stroke-linejoin="round"/><path d="M52 34L74 22M192 34L214 22" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="${k===2?'M10 8L-6 2M290 8L306 2':'M22 40L4 34M278 40L296 34'}" stroke="${g[3]}" stroke-width="${g[4]}" stroke-linecap="round"/>`;$('gia').textContent=`Gọng ${g[0]}, ${g[5]}`;[...document.querySelectorAll('.g')].forEach((e,j)=>e.setAttribute('aria-pressed',j===k));cu=''}
+G.forEach((g,k)=>{const e=document.createElement('button');e.className='g';e.setAttribute('aria-label','Gọng '+g[0]);e.innerHTML=`<svg viewBox="0 0 300 116"><path d="${g[1]}${g[2]}" fill="none" stroke="currentColor" stroke-width="15"/></svg>`;e.onclick=()=>kinh(k);$('g').append(e)});
+function ve(t){requestAnimationFrame(ve);if(!tay&&!im){tx=.5+Math.sin(t/2300)*.13;ty=.36+Math.sin(t/3100)*.2}x+=(tx-x)*(im?1:.16);y+=(ty-y)*(im?1:.16);const w=W(),s=w/300,X=x*b.clientWidth-w/2,Y=y*b.clientHeight-w*58/300,c=`path("${doi(G[i][1],s,X,Y)}")`;if(c!==cu){cu=c;$('ro').style.setProperty('--c',c);$('k').style.transform=`translate(${X}px,${Y}px)`}}
+const di=e=>{const r=b.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;tay=1};b.onpointermove=di;b.onpointerdown=di;b.onpointerleave=()=>tay=0;b.onkeydown=e=>{const m={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,-.06],ArrowDown:[0,.06]}[e.key];if(m){e.preventDefault();tay=1;tx=Math.max(0,Math.min(1,tx+m[0]));ty=Math.max(0,Math.min(1,ty+m[1]))}};
+$('d').oninput=()=>$('mo').style.setProperty('--m',$('d').value+'px');$('d').oninput();$('dat').onclick=()=>$('dat').textContent='Đã giữ chỗ, chiều nay gặp';addEventListener('resize',()=>kinh(i));kinh(0);requestAnimationFrame(ve);
+</script></body></html>

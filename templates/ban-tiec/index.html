@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đám cưới An và Bách</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/cormorant/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/cormorant/wght-italic.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:600 21px/1.4 'Cormorant Variable',serif;background:#8f1f43;color:#ffeaf0;height:100dvh;overflow:hidden}
+#s{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.o{position:fixed;left:clamp(16px,3.4vw,52px);top:clamp(16px,3.4vw,48px);width:min(430px,calc(100vw - 32px));z-index:2;pointer-events:none}.o>*{pointer-events:auto}
+h1{font-size:clamp(50px,6.6vw,104px);line-height:.88;font-weight:600;letter-spacing:-.045em;margin-bottom:16px;pointer-events:none}
+.p{margin-bottom:16px;pointer-events:none}
+.tim{display:flex;background:#fff;color:#5b0f28}.tim input{font:inherit;flex:1;min-width:0;border:0;padding:13px 16px;background:none;color:inherit}.tim input::placeholder{color:#94566b}
+button{font:700 20px 'Cormorant Variable';border:0;background:#ffc9a3;color:#5b0f28;padding:12px 18px;cursor:pointer}:focus-visible{outline:3px solid #ffc9a3;outline-offset:3px}
+#kq{background:#fff;color:#5b0f28;margin-top:10px;padding:18px 20px;display:none}#kq.co{display:block}#kq h2{font-size:32px;line-height:1.05;margin-bottom:6px}#kq button{margin:14px 8px 0 0}#kq .p2{background:none;padding:8px 0;border-bottom:2px solid}
+.ghe{transition:fill .3s}.ban{transition:opacity .5s}.ban.mo{opacity:.1}text{font-family:'Cormorant Variable',serif}
+.gy{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}.gy button{background:none;color:#ffeaf0;padding:2px 0;border-bottom:1px solid;font-size:18px}
+@media(max-width:760px){h1{font-size:46px;margin-bottom:8px}.p{font-size:18px;margin-bottom:10px;line-height:1.25}}
+</style></head><body><svg id="s" aria-hidden="true"></svg>
+<div class="o"><h1>An và Bách</h1><p class="p">17:30, chủ nhật 14 tháng 2 năm 2027<br>Sảnh Vườn, 88 đường Cây Me</p><form class="tim" id="f"><input id="q" list="ds" placeholder="Gõ tên bạn để tìm chỗ" aria-label="Tên khách" autocomplete="off"><button>Tìm chỗ</button></form><datalist id="ds"></datalist><div class="gy" id="gy"></div><div id="kq" aria-live="polite"></div></div>
+<script>
+const B=[['Nhà gái','Dì Út Lan|Cậu Ba Thịnh|Mợ Hoa|Bà ngoại|Chị Thảo|Anh Khôi|Bé Na|Chú Tám'],['Nhà trai','Bác Cả Định|Cô Tư Hiền|Ông nội|Anh Phúc|Chị Mai|Bé Bin|Chú Lâm|Thím Nga'],['Bạn đại học','Hà My|Quang Huy|Thanh Trúc|Đức Anh|Phương Linh|Minh Tú|Ngọc Hân|Gia Bảo'],['Bạn cấp ba','Tuấn Kiệt|Bảo Châu|Hồng Nhung|Trọng Nghĩa|Khánh Vy|Hải Đăng|Mỹ Duyên|Quốc Việt'],['Đồng nghiệp của An','Chị Yến|Anh Sơn|Thuỳ Dương|Hoàng Long|Bích Ngọc|Văn Toàn|Cẩm Tú|Nhật Nam'],['Đồng nghiệp của Bách','Anh Dũng|Kim Chi|Thế Vinh|Lan Anh|Công Thành|Diễm My|Tấn Phát|Hữu Đạt'],['Hàng xóm','Bác Sáu|Cô Bảy Lài|Chú Năm|Chị Hạnh|Anh Tèo|Bà Chín|Cô Giàu|Ông Mười']];
+const M=['#ffc9a3','#f7a6b8','#ffe3a8','#bfe0c8','#c6d3f5','#f3bfe2','#ffd2c4'],P=[[760,250],[1080,210],[640,560],[950,520],[1260,500],[790,850],[1110,820]],$=i=>document.getElementById(i),S=$('s'),bo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim(),im=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let h='<defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 0H40V40H0ZM40 40H80V80H40Z" fill="#9c2a50"/></pattern></defs><rect x="-1600" y="-1600" width="5200" height="4600" fill="url(#g)"/><rect x="820" y="-60" width="280" height="110" rx="55" fill="#ffeaf0"/><text x="960" y="6" text-anchor="middle" font-size="36" font-weight="700" fill="#8f1f43">Sân khấu</text>';
+const G=[],hoa=(x,y,c)=>[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-9}" rx="7" ry="10" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')+`<circle cx="${x}" cy="${y}" r="5" fill="#ffe07a"/>`;
+B.forEach(([t,ks],b)=>{const[x,y]=P[b];h+=`<g class="ban"><circle cx="${x+8}" cy="${y+14}" r="98" fill="#5b0f2866"/>`;ks.split('|').forEach((k,i)=>{const a=i/8*Math.PI*2+b*.3,gx=x+Math.cos(a)*122,gy=y+Math.sin(a)*122,px=x+Math.cos(a)*68,py=y+Math.sin(a)*68;G.push({k,b,i,x:gx,y:gy});h+=`<circle class="ghe" id="g${G.length-1}" cx="${gx}" cy="${gy}" r="21" fill="${M[b]}"/>`;ks[0]&&(h+=`<!--d-->`);G.at(-1).d=`<circle cx="${px}" cy="${py}" r="19" fill="#fff" stroke="#e6c8cf" stroke-width="1.6"/><circle cx="${px}" cy="${py}" r="11" fill="none" stroke="${M[b]}" stroke-width="2.4"/><path d="M${x+Math.cos(a+.3)*72} ${y+Math.sin(a+.3)*72}L${x+Math.cos(a+.3)*54} ${y+Math.sin(a+.3)*54}" stroke="#c79a5b" stroke-width="2.6"/>`});
+ h+=`<circle cx="${x}" cy="${y}" r="98" fill="#fff8f4"/>`+G.filter(g=>g.b===b).map(g=>g.d).join('')+hoa(x-14,y+22,'#e0457b')+hoa(x+13,y+24,M[b])+hoa(x,y+36,'#fff')+`<text x="${x}" y="${y-2}" text-anchor="middle" font-size="${t.length>14?13:17}" font-weight="700" fill="#5b0f28">${t}</text></g>`});
+S.innerHTML=h+'<g id="ten"></g>';$('ds').innerHTML=G.map(g=>`<option value="${g.k}">`).join('');
+let v=[0,0,100,100],d=[...v],ch=-1;const toan=()=>{const hep=innerWidth<760,r=innerWidth/innerHeight;let w=hep?860:1500,hh=w/r;if(!hep&&hh<1110){hh=1110;w=hh*r}return hep?[955-w/2,-hh*.40,w,hh]:[1400-w+20,-80,w,hh]};
+const toi=(x,y)=>{const hep=innerWidth<760,w=hep?400:760,hh=w*innerHeight/innerWidth;return hep?[x-w/2,y-hh*.76,w,hh]:[x-w*.68,y-hh/2,w,hh]};
+function ve(){requestAnimationFrame(ve);let e=0;for(let i=0;i<4;i++){e+=Math.abs(d[i]-v[i]);v[i]+=(d[i]-v[i])*(im?1:.085)}if(e>.05||!S.getAttribute('viewBox'))S.setAttribute('viewBox',v.join(' '))}
+function chon(j){if(ch>=0)$('g'+ch).setAttribute('fill',M[G[ch].b]);ch=j;const g=G[j],[x,y]=P[g.b];$('g'+j).setAttribute('fill','#fff');d=toi(x,y);S.querySelectorAll('.ban').forEach((e,k)=>e.classList.toggle('mo',k!==g.b));const ng=G.filter(q=>q.b===g.b);$('ten').innerHTML=ng.map(q=>{const a=Math.atan2(q.y-y,q.x-x),tx=x+Math.cos(a)*150,ty=y+Math.sin(a)*158+5;return`<text x="${tx}" y="${ty}" font-size="${q===g?22:15}" font-weight="700" fill="${q===g?'#fff':'#ffd4df'}" text-anchor="${Math.abs(Math.cos(a))<.35?'middle':Math.cos(a)>0?'start':'end'}">${q.k}</text>`}).join('');
+const n=k=>ng[(g.i+k+8)%8].k;$('kq').className='co';$('kq').innerHTML=`<h2>${g.k}, mời ngồi bàn ${g.b+1}</h2><p>${B[g.b][0]}. Bên trái là ${n(1)}, bên phải là ${n(-1)}.</p><button id="di">Tôi sẽ đến</button><button class="p2" id="ra">Xem cả sảnh</button>`;$('di').onclick=e=>e.target.textContent='Hẹn gặp bạn nhé';$('ra').onclick=xa;$('gy').style.display='none'}
+function xa(){S.querySelectorAll('.ban').forEach(e=>e.classList.remove('mo'));d=toan();$('ten').innerHTML='';$('kq').className='';$('gy').style.display='';if(ch>=0)$('g'+ch).setAttribute('fill',M[G[ch].b]);ch=-1}
+$('f').onsubmit=e=>{e.preventDefault();const q=bo($('q').value);if(!q)return;let j=G.findIndex(g=>bo(g.k)===q);if(j<0)j=G.findIndex(g=>bo(g.k).includes(q));if(j>=0){chon(j);$('q').blur()}else{xa();$('kq').className='co';$('kq').innerHTML='<h2>Chưa thấy tên này</h2><p>Thử gõ tên An và Bách hay gọi bạn, hoặc nhắn 0900 000 000.</p>'}};
+['Hà My','Dì Út Lan','Anh Tèo'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{$('q').value=t;chon(G.findIndex(g=>g.k===t))};$('gy').append(b)});$('gy').insertAdjacentHTML('afterbegin','<span>Thử tên:</span>');
+S.onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.getScreenCTM().inverse());let m=34,j=-1;G.forEach((g,i)=>{const q=Math.hypot(g.x-p.x,g.y-p.y);if(q<m){m=q;j=i}});if(j<0){const b=P.findIndex(q=>Math.hypot(q[0]-p.x,q[1]-p.y)<100);if(b>=0)j=b*8}if(j>=0){$('q').value=G[j].k;chon(j)}};
+addEventListener('resize',()=>{d=ch<0?toan():toi(...P[G[ch].b])});d=toan();v=[...d];ve();
+</script></body></html>

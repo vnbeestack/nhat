@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đài Hẻm</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lobster/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/signika/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:450 18px/1.5 'Signika Variable',sans-serif;background:#a23a28;color:#fff1d8;min-height:100dvh;display:grid;place-items:center;padding:clamp(12px,3vw,44px)}
+.r{width:min(1240px,100%);background:#efe0bf;color:#3b1a10;border-radius:clamp(24px,4vw,56px);padding:clamp(16px,3vw,44px);box-shadow:inset 0 -14px 0 #cfb98c,inset 0 0 0 5px #fff6df,0 34px 60px -24px #3d0d05}
+.r:after{content:"";display:block}
+.kinh{background:#33180d;border-radius:18px;padding:16px clamp(12px,2vw,28px) 10px;position:relative;box-shadow:inset 0 5px 18px #000c}
+.kinh svg{width:100%;display:block;overflow:visible}
+.duoi{display:grid;grid-template-columns:minmax(0,1.12fr) auto minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:center;margin-top:clamp(18px,2.6vw,34px)}
+.loa{align-self:stretch;min-height:250px;border-radius:18px;background:repeating-linear-gradient(90deg,#7a4a2a 0 7px,#532d16 7px 14px);position:relative;display:grid;place-items:center}
+h1{font:400 clamp(44px,6vw,86px)/1.1 'Lobster';color:#ffd77a;background:#7a2415;padding:4px 30px 12px;border-radius:12px;rotate:-4deg;box-shadow:0 5px 0 #43110a}
+.num{width:clamp(150px,17vw,220px);aspect-ratio:1;border-radius:50%;border:0;background:conic-gradient(#e8c98a,#a87a3c,#f7e3b4,#a87a3c,#e8c98a,#93672f,#e8c98a);position:relative;cursor:grab;touch-action:none;box-shadow:0 12px 0 -2px #7d5528,0 18px 24px #0005}
+.num:before{content:"";position:absolute;inset:15%;border-radius:50%;background:#7a2415;box-shadow:inset 0 6px 12px #0006}.num:after{content:"";position:absolute;left:50%;top:5%;width:8px;height:20%;translate:-50%;background:#3b1a10;border-radius:4px}
+.num:focus-visible,button:focus-visible{outline:4px solid #1d5c87;outline-offset:5px}
+.tin h2{font-size:clamp(26px,2.7vw,40px);line-height:1.12;font-weight:650;min-height:2.24em}.tin p{min-height:6em;margin:10px 0 14px}
+.nut{display:flex;gap:10px;flex-wrap:wrap}.nut button{font:650 17px 'Signika Variable';border:0;border-radius:9px;padding:13px 18px;background:#3b1a10;color:#fff1d8;cursor:pointer;box-shadow:0 5px 0 #190803}.nut button:active{translate:0 4px;box-shadow:0 1px 0 #190803}.nut [aria-pressed=true]{background:#1f6f5f}
+@media(max-width:900px){.duoi{grid-template-columns:1fr}.loa{min-height:150px;order:-1}.num{margin:auto}}
+</style></head><body><main class="r"><div class="kinh"><svg viewBox="0 0 1000 170" id="sv" role="img" aria-label="Vạch tần số"></svg></div>
+<div class="duoi"><div class="loa"><h1>Đài Hẻm</h1></div><button class="num" id="num" role="slider" aria-label="Núm dò sóng" aria-valuemin="88" aria-valuemax="108"></button>
+<div class="tin" ><h2 id="t"></h2><p id="m"></p><div class="nut"><button id="loa" aria-pressed="false">Bật loa</button><button id="lui">Tập trước</button><button id="toi">Tập sau</button></div></div></div><p class="an" id="doc" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></p></main>
+<script>
+const S=[[89.4,'Người giữ chìa khoá cả hẻm','Bác Tư giữ 31 chùm chìa của hàng xóm và chưa từng mở nhầm cửa nào. 42 phút.'],[92.1,'Tiếng rao đã đổi','Từ giọng người sang loa thu sẵn. Chúng tôi đi tìm người thu câu rao bánh mì. 35 phút.'],[95.6,'Hàng nước lúc 4 giờ sáng','Ba người lạ, một ấm trà, không ai hỏi tên ai. 28 phút.'],[99.3,'Con gà trống bị kiện','Vụ cãi nhau to nhất hẻm năm ngoái, kể từ cả hai phía. 51 phút.'],[102.8,'Ổ khoá số 9','Phòng trọ thay 14 đời khách, và những thứ họ để lại. 39 phút.'],[106.2,'Hẻm cụt có lối ra','Tập đặc biệt, thu lúc nửa đêm bằng một chiếc điện thoại. 63 phút.']];
+const $=i=>document.getElementById(i),X=f=>40+(f-88)/20*920;let f=95.6,ff=90,lac=-1,ac,on=0,g1,g2,hen,dem=0;const im=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let h='<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffdc8a"/><stop offset="1" stop-color="#f09a3a"/></linearGradient></defs><rect width="1000" height="150" rx="8" fill="url(#g)"/>';for(let i=0;i<=100;i++){const x=X(88+i*.2),k=i%5===0;h+=`<path d="M${x} 96v${k?i%10===0?-28:-20:-11}" stroke="#4a1c0c" stroke-width="${k?3:1.6}"/>`;if(i%10===0)h+=`<text x="${x}" y="126" text-anchor="middle" font-size="25" font-weight="650" fill="#4a1c0c">${88+i*.2}</text>`}S.forEach((s,i)=>h+=`<circle cx="${X(s[0])}" cy="36" r="8" fill="#a23a28" id="d${i}"/>`);
+$('sv').innerHTML=h+'<g id="kim"><rect x="-3" y="4" width="6" height="142" fill="#d61f1f"/><rect x="3" y="8" width="4" height="138" fill="#0003"/></g>';
+const NH='▚▞░▒/\\~#%*+=';const nhieu=(s,k)=>[...s].map(c=>c!==' '&&Math.random()<k?NH[Math.random()*NH.length|0]:c).join('');
+function amthanh(){ac=new(window.AudioContext||webkitAudioContext)();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=b;s.loop=true;const l=ac.createBiquadFilter();l.type='bandpass';l.frequency.value=1500;l.Q.value=.5;g1=ac.createGain();g1.gain.value=0;s.connect(l).connect(g1).connect(ac.destination);s.start();g2=ac.createGain();g2.gain.value=0;const l2=ac.createBiquadFilter();l2.frequency.value=1900;g2.connect(l2).connect(ac.destination)}
+const NOT=[[392,440,523,587],[330,392,440,494],[294,349,440,523],[523,494,392,330],[262,330,392,494],[349,415,523,622]];
+function not(){if(!on||document.hidden)return;const i=gan()[0],n=NOT[i],q=[0,2,1,3,2,0,3,1][dem++%8],t=ac.currentTime;for(const[a,v]of[[n[q],.16],[dem%4===1?n[0]/2:0,.2]])if(a){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=a;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(g2);o.start(t);o.stop(t+1)}}
+const gan=()=>{let m=99,k=0;S.forEach((s,i)=>{const d=Math.abs(s[0]-ff);if(d<m){m=d;k=i}});return[k,Math.min(1,Math.max(0,(m-.12)/.95))]};
+let c0=0;function ve(t){requestAnimationFrame(ve);const cu=ff;ff+=(f-ff)*(im?1:.09);if(Math.abs(cu-ff)<.0004&&lac===0)return;$('kim').setAttribute('transform',`translate(${X(ff)} 0)`);$('num').style.rotate=(ff-98)*27+'deg';const[k,l]=gan();S.forEach((_,i)=>$('d'+i).setAttribute('r',i===k&&l<.05?13:8));
+ if(t-c0>(im?0:60)||l===0&&lac!==0){c0=t;$('t').textContent=nhieu(S[k][1],l*.95);$('m').textContent=nhieu(S[k][2],l*.95);if(l===0&&lac!==0)$('doc').textContent=S[k][1]+'. '+S[k][2]}lac=l;$('num').setAttribute('aria-valuenow',ff.toFixed(1));$('num').setAttribute('aria-valuetext',ff.toFixed(1)+' MHz');if(ac){g1.gain.value=on*(.012+l*.13);g2.gain.value=on*(1-l)}}
+const dat=v=>f=Math.max(88,Math.min(108,v)),bat=()=>{const k=S.find(s=>Math.abs(s[0]-f)<.42);if(k)f=k[0]};
+const nhay=d=>{const ds=S.map(s=>s[0]);f=d>0?ds.find(x=>x>f+.2)??ds[0]:[...ds].reverse().find(x=>x<f-.2)??ds.at(-1)};$('toi').onclick=()=>nhay(1);$('lui').onclick=()=>nhay(-1);
+$('loa').onclick=()=>{if(!ac){amthanh();setInterval(not,330)}ac.resume();on^=1;$('loa').textContent=on?'Tắt loa':'Bật loa';$('loa').setAttribute('aria-pressed',!!on);lac=-1};
+let g0;const goc=e=>{const r=$('num').getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*57.3};$('num').onpointerdown=e=>{g0=goc(e);$('num').setPointerCapture(e.pointerId)};$('num').onpointermove=e=>{if(g0==null)return;const g=goc(e);let d=((g-g0+540)%360)-180;g0=g;dat(f+d/27)};$('num').onpointerup=()=>{g0=null;bat()};
+$('num').onkeydown=e=>{const d={ArrowRight:.2,ArrowUp:.2,ArrowLeft:-.2,ArrowDown:-.2}[e.key];if(d){e.preventDefault();dat(f+d)}};$('sv').onpointerdown=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('sv').getScreenCTM().inverse());dat(88+(p.x-40)/920*20);bat()};
+requestAnimationFrame(ve);
+</script></body></html>

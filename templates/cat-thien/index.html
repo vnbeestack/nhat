@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà tắm Suối Đá</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mulish/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:450 18px/1.6 'Mulish Variable',sans-serif;color:#2d2a22;height:100dvh;overflow:hidden;background:#d9c9a8}
+canvas{position:fixed;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);touch-action:none;cursor:crosshair}
+.da{position:fixed;border:0;background:none;padding:0;cursor:pointer;translate:-50% -50%;color:#f6f1e4;font:650 clamp(17px,1.5vw,22px)/1.2 'Mulish Variable'}
+.da svg{display:block;width:100%;overflow:visible}.da span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 18%}
+.da:hover svg path:first-of-type{fill:#555a55}.da:focus-visible{outline:3px solid #2d2a22;outline-offset:8px;border-radius:40%}
+h1{position:fixed;left:clamp(18px,4vw,64px);top:clamp(18px,5vh,52px);font-size:clamp(34px,4.4vw,68px);line-height:1.05;font-weight:300;letter-spacing:-.045em;pointer-events:none}
+.d{position:fixed;left:clamp(18px,4vw,64px);bottom:clamp(18px,4vh,40px);display:flex;gap:16px;align-items:center}.d p{max-width:30ch;pointer-events:none}
+.d button,dialog button{font:700 17px 'Mulish Variable';background:#4d5a3a;color:#fff;border:0;padding:13px 20px;cursor:pointer}
+dialog{border:0;margin:auto 0 auto auto;height:100dvh;max-height:none;width:min(440px,100%);max-width:none;background:#4d5a3a;color:#f6f1e4;padding:clamp(28px,4vw,56px)}dialog::backdrop{background:#2d2a2233}
+dialog[open]{display:flex;flex-direction:column;justify-content:center;gap:18px;align-items:start}dialog h2{font-size:44px;line-height:1.1;font-weight:300;letter-spacing:-.03em}dialog button{background:#f6f1e4;color:#2d2a22}dialog li{padding:8px 0;border-bottom:1px solid #ffffff44;display:flex;justify-content:space-between;gap:20px}dialog ul{list-style:none;padding:0;width:100%}
+:focus-visible{outline:3px solid #2d2a22;outline-offset:3px}dialog :focus-visible{outline-color:#fff}
+@media(max-width:640px){.d p{font-size:16px}}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><h1>Nhà tắm<br>Suối Đá</h1><div id="ds"></div>
+<div class="d"><button id="san">San phẳng cát</button><p>Kéo trên cát để cào, bấm vào đá để đọc.</p></div><dialog id="h"></dialog>
+<script>
+const DA=[{x:.66,y:.33,r:.15,t:'Bể nóng',s:1,n:'<p>Ba bể 38, 40 và 42 độ, nước khoáng dẫn từ khe đá sau nhà. Mỗi giờ nhận tối đa 14 người, nói khẽ.</p>'},{x:.41,y:.6,r:.1,t:'Giá vé',s:2,n:'<ul><li>Vé 2 giờ <span>220.000 đ</span></li><li>Cả ngày <span>390.000 đ</span></li><li>Bể riêng cho hai người <span>680.000 đ</span></li></ul><p>Vé gồm khăn, áo choàng và một ấm trà gạo.</p>'},{x:.85,y:.72,r:.115,t:'Đặt giờ',s:3,n:'<p>Mở 7:00 đến 22:00, nghỉ thứ ba. Buổi sáng trong tuần vắng nhất.</p><p>Gọi 0900 000 000.</p>'}];
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d',{alpha:false}),im=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,h,ng,tl,anh;
+const vt=()=>innerWidth<640?[[.66,.36,.2],[.3,.52,.17],[.7,.7,.18]]:DA.map(d=>[d.x,d.y,d.r]);
+function co(){tl=Math.min(1,1300/innerWidth);W=Math.round(innerWidth*tl);H=Math.round(innerHeight*tl);c.width=W;c.height=H;h=new Float32Array(W*H);ng=new Float32Array(W*H);for(let i=0;i<W*H;i++)ng[i]=(Math.random()-.5);phang();dat()}
+// Vân ban đầu: vòng quanh đá, xa đá thì chạy ngang
+function phang(){const v=vt().map(([a,b,r])=>[a*W,b*H,(innerWidth<640?r*W:r*W*.72)]),k=2*Math.PI/(11*tl+1);for(let j=0;j<H;j++)for(let i=0;i<W;i++){let m=1e9;for(const[a,b,r]of v){const dx=(i-a),dy=(j-b)*1.35,d=Math.hypot(dx,dy)-r*.66;if(d<m)m=d}const R=66*tl;h[j*W+i]=m<R?Math.cos(m*k)*(m<0?0:1):Math.abs(m-R)<3?1.3:Math.cos((j+Math.sin(i/W*7)*14*tl)*k)}ve(0,0,W,H)}
+function ve(a,b,w,q){a=Math.max(1,a|0);b=Math.max(1,b|0);w=Math.min(W-1-a,Math.ceil(w));q=Math.min(H-1-b,Math.ceil(q));if(w<=0||q<=0)return;const I=x.createImageData(w,q),d=I.data;for(let j=0;j<q;j++)for(let i=0;i<w;i++){const p=(b+j)*W+a+i,gx=h[p+1]-h[p-1],gy=h[p+W]-h[p-W],s=1+(-gx*.55-gy*.8)*.15+ng[p]*.1+h[p]*.025,o=(j*w+i)*4;d[o]=218*s;d[o+1]=200*s;d[o+2]=166*s+3;d[o+3]=255}x.putImageData(I,a,b)}
+// Cào: 7 răng, mỗi răng một rãnh
+function cao(x0,y0,x1,y1){const R=44*tl,k=2*Math.PI/(R*2/6.5),dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(L<.6)return;const ux=dx/L,uy=dy/L,a=Math.max(1,Math.min(x0,x1)-R-3|0),b=Math.max(1,Math.min(y0,y1)-R-3|0),e=Math.min(W-2,Math.max(x0,x1)+R+3|0),f=Math.min(H-2,Math.max(y0,y1)+R+3|0);for(let j=b;j<=f;j++)for(let i=a;i<=e;i++){const px=i-x0,py=j-y0,t=px*ux+py*uy;if(t<-1.5||t>L+1.5){continue}const n=-px*uy+py*ux,an=Math.abs(n);if(an<R){const m=an>R*.9?1.25:Math.cos(n*k)*1.15;h[j*W+i]=m}}ve(a-1,b-1,e-a+3,f-b+3)}
+function dat(){const v=vt();[...$('ds').children].forEach((e,i)=>{e.style.left=v[i][0]*100+'%';e.style.top=v[i][1]*100+'%';e.style.width=v[i][2]*(innerWidth<640?1.45:1.16)*100+'%'})}
+const HD=['M8 74Q-4 40 26 20T96 6T170 34T192 88T140 126T54 122T8 74Z','M14 80Q2 36 52 16T150 20T190 74T150 120T50 120T14 80Z','M6 88Q4 44 60 26T128 4T186 52T180 112T96 128T6 88Z'];
+DA.forEach((d,i)=>{const b=document.createElement('button');b.className='da';b.innerHTML=`<svg viewBox="0 0 200 132"><ellipse cx="112" cy="84" rx="100" ry="56" fill="#6d5c3a" opacity=".42"/><path d="${HD[i]}" fill="#474c49"/><path d="M40 40Q86 8 150 32Q110 26 78 44T34 82Q26 60 40 40Z" fill="#6f7671"/><path d="M20 96Q50 118 96 116T168 102Q140 126 96 127T20 96Z" fill="#6f8a45"/></svg><span>${d.t}</span>`;b.onclick=()=>{$('h').innerHTML=`<h2>${d.t}</h2>${d.n}<button>Trở ra vườn</button>`;$('h').querySelector('button').onclick=()=>$('h').close();$('h').showModal()};$('ds').append(b)});
+$('h').onclick=e=>{if(e.target===$('h')){const r=$('h').getBoundingClientRect();if(e.clientX<r.left)$('h').close()}};
+let p;c.onpointerdown=e=>{p=[e.clientX*tl,e.clientY*tl];c.setPointerCapture(e.pointerId);dung=1};c.onpointermove=e=>{if(!p)return;const q=[e.clientX*tl,e.clientY*tl];if(Math.hypot(q[0]-p[0],q[1]-p[1])<2)return;cao(...p,...q);p=q};c.onpointerup=c.onpointercancel=()=>p=null;
+let dung=0;function vidu(){const pt=t=>[W*(.02+t*.5),H*(.5-Math.sin(t*5.2)*.17+t*.38)];let t=0,q=pt(0);const f=()=>{if(dung)return;for(let k=0;k<(im?200:3)&&t<1;k++){t+=.005;const n=pt(t);cao(...q,...n);q=n}if(t<1)requestAnimationFrame(f)};f()}
+$('san').onclick=()=>{dung=1;phang()};let tr;addEventListener('resize',()=>{clearTimeout(tr);tr=setTimeout(co,150)});co();setTimeout(vidu,500);
+</script></body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dế Đêm</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/encode-sans/wdth.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{--nen:#b7a2ff;--muc:#1d0f3d;--a:#ff5b2e;--b:#fff;font:500 16px/1.5 'Encode Sans Variable',sans-serif;background:var(--nen);color:var(--muc);transition:background .4s;min-height:100dvh}
+header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;padding:clamp(20px,3vw,40px) clamp(16px,4vw,56px) 22px}
+h1{font:800 clamp(40px,8vw,120px)/1 'Unbounded Variable';letter-spacing:-.06em}
+header p{max-width:36ch;font-size:17px}
+.dk{display:flex;gap:18px;align-items:center;padding:0 clamp(16px,4vw,56px) 18px;flex-wrap:wrap}
+.choi{font:700 18px 'Unbounded Variable';border:0;background:var(--muc);color:#fff;padding:17px 30px 18px;border-radius:99px;cursor:pointer}
+.dk label{display:flex;align-items:center;gap:12px;font-weight:650}input{accent-color:var(--muc);width:150px;height:30px}
+.nho{font:inherit;font-weight:650;background:none;border:0;border-bottom:2px solid;color:inherit;cursor:pointer;padding:6px 0}
+:focus-visible{outline:3px solid var(--muc);outline-offset:3px}
+.luoi{padding:0 clamp(16px,4vw,56px);overflow-x:auto}
+.hang{display:grid;grid-template-columns:96px repeat(16,minmax(34px,1fr));align-items:center;min-width:740px}
+.hang>span{font-weight:700}
+.o{all:unset;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;max-height:11.5vh;width:100%}
+.o:nth-child(8n+2),.o:nth-child(8n+3),.o:nth-child(8n+4),.o:nth-child(8n+5){background:color-mix(in srgb,var(--muc) 8%,transparent)}
+.o:focus-visible{outline:3px solid var(--muc);outline-offset:-3px}
+.o i{display:block;width:14%;aspect-ratio:1;border-radius:50%;background:var(--muc);transition:width .16s,border-radius .16s,rotate .16s}
+.o:hover i{width:30%}
+.o[aria-pressed=true] i{width:80%;background:var(--mh)}
+.h0 .o[aria-pressed=true] i{border-radius:50%}.h1 .o[aria-pressed=true] i{border-radius:0}.h2 .o[aria-pressed=true] i{border-radius:0 100% 0 0}.h3 .o[aria-pressed=true] i{border-radius:50% 50% 0 0;aspect-ratio:2/1}.h4 .o[aria-pressed=true] i{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.h5 .o[aria-pressed=true] i{border-radius:99px;aspect-ratio:3/1}.h6 .o[aria-pressed=true] i{border-radius:0;rotate:45deg;width:60%}
+.o.chay{background:color-mix(in srgb,var(--muc) 22%,transparent)!important}.o.chay[aria-pressed=true] i{width:100%}
+.dia{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px}
+.dia button{all:unset;box-sizing:border-box;cursor:pointer;padding:26px clamp(16px,2.4vw,34px) 34px;background:var(--n);color:var(--m)}
+.dia button:focus-visible{outline:4px solid #fff;outline-offset:-6px}
+.dia b{display:block;font:700 clamp(20px,2vw,30px)/1.15 'Unbounded Variable';letter-spacing:-.04em;margin-bottom:6px}
+footer{background:var(--muc);color:#fff;padding:44px clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}footer p{max-width:46ch}
+@media(max-width:760px){.dia{grid-template-columns:1fr 1fr}.o{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Dế Đêm</h1><p>Nhạc điện tử làm trong một căn bếp ở Gò Vấp. Bấm nghe, rồi bật tắt từng hình để đổi nhịp.</p></header>
+<div class="dk"><button class="choi" id="choi">Nghe</button><label>Nhanh chậm <input id="bpm" type="range" min="70" max="160" value="104"></label><button class="nho" id="xoa">Xoá hết hình</button><button class="nho" id="ngau">Trộn ngẫu nhiên</button></div>
+<div class="luoi" id="luoi"></div><div class="dia" id="dia"></div>
+<footer><p>Đêm diễn sắp tới: thứ bảy cuối tháng, quán Gác Xép, cửa mở lúc 20:00, vé 150.000 đ.</p><p>Đặt nhạc cho phim, game, quảng cáo: de@vidu.vn</p></footer>
+<script>
+const TEN=['Trống','Vỗ tay','Lách cách','Trầm','Nốt thấp','Nốt vừa','Nốt cao'];
+const D=[{t:'Bếp lúc 2 giờ',n:'#b7a2ff',m:'#1d0f3d',a:'#ff5b2e',b:'#fff',s:104,p:['x...x...x...x..x','....x.......x...','..x...x...x...xx','x..x....x..x....','x.......x.......','...x..x....x..x.','......x.......x.']},
+{t:'Mưa mái tôn',n:'#17a398',m:'#04211f',a:'#ffe156',b:'#e9fffb',s:84,p:['x.........x.....','........x.......','xxxxx.xxxxx.xxxx','x.....x...x.....','..x.......x.....','....x...x.....x.','x..x..x..x..x...']},
+{t:'Xe lam',n:'#ffcf33',m:'#2a1500',a:'#0b4fd6',b:'#fff',s:132,p:['x..x..x.x..x..x.','....x.......x..x','x.x.x.x.x.x.x.x.','x..x..x.x..x....','x...x...........','..x...x...x.....','........x.x.x.x.']},
+{t:'Cúp điện',n:'#e6356f',m:'#2e0013',a:'#ffd3e2',b:'#4df0d0',s:92,p:['x.....x.........','............x...','....x.......x...','x...............','x.....x.....x...','..x.....x.....x.','.....x.....x....']}];
+let g=TEN.map(()=>Array(16).fill(0)),ac,dich=0,ke=0,hen,xem=0;const $=s=>document.getElementById(s),L=$('luoi');
+g.forEach((r,y)=>{const h=document.createElement('div');h.className='hang h'+y;h.style.setProperty('--mh',y%2?'var(--b)':y===3?'var(--muc)':'var(--a)');h.innerHTML=`<span>${TEN[y]}</span>`;r.forEach((_,x)=>{const b=document.createElement('button');b.className='o';b.innerHTML='<i></i>';b.setAttribute('aria-label',`${TEN[y]}, bước ${x+1}`);b.onclick=()=>{g[y][x]^=1;b.setAttribute('aria-pressed',!!g[y][x]);if(g[y][x]&&ac)tieng(y,ac.currentTime)};h.append(b)});L.append(h)});
+const o=[...L.children].map(h=>[...h.querySelectorAll('.o')]);const ve=()=>g.forEach((r,y)=>r.forEach((v,x)=>o[y][x].setAttribute('aria-pressed',!!v)));
+function nap(i){const d=D[i],s=document.body.style;s.setProperty('--nen',d.n);s.setProperty('--muc',d.m);s.setProperty('--a',d.a);s.setProperty('--b',d.b);$('bpm').value=d.s;xem=i;g=d.p.map(r=>[...r].map(c=>+(c==='x')));ve()}
+D.forEach((d,i)=>{const b=document.createElement('button');b.style.cssText=`--n:${d.m};--m:${d.n}`;b.innerHTML=`<b>${d.t}</b>${d.s} nhịp một phút`;b.onclick=()=>{nap(i);phat(true);scrollTo({top:0,behavior:'smooth'})};$('dia').append(b)});
+const NOT=[[110,131,98,87],[220,196,165,175],[330,392,294,262],[659,587,784,523]];
+function tieng(y,t,b=0){const v=ac.createGain();v.connect(ac.tong);const q=(f,ty,vol,dai,f2)=>{const s=ac.createOscillator();s.type=ty;s.frequency.setValueAtTime(f,t);f2&&s.frequency.exponentialRampToValueAtTime(f2,t+dai*.5);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dai);s.connect(v);s.start(t);s.stop(t+dai)};
+ if(y===0)return q(150,'sine',.9,.32,42);if(y<3){const s=ac.createBufferSource();s.buffer=ac.on;const f=ac.createBiquadFilter();f.type=y===1?'bandpass':'highpass';f.frequency.value=y===1?1700:7500;v.gain.setValueAtTime(y===1?.55:.2,t);v.gain.exponentialRampToValueAtTime(.001,t+(y===1?.16:.05));s.connect(f).connect(v);s.start(t);s.stop(t+.2);return}
+ const n=NOT[y-3][(b>>2)%4];y===3?q(n/2,'triangle',.5,.4):q(n,y===6?'sine':'square',y===6?.16:.05,y===4?.7:.35)}
+function mo(){if(ac)return;ac=new(window.AudioContext||webkitAudioContext)();ac.tong=ac.createDynamicsCompressor();ac.tong.connect(ac.destination);ac.on=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=ac.on.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function vong(){while(ke<ac.currentTime+.12){const b=dich;g.forEach((r,y)=>r[b]&&tieng(y,ke,b));setTimeout(()=>hen&&o.forEach(r=>r.forEach((c,x)=>c.classList.toggle('chay',x===b))),Math.max(0,(ke-ac.currentTime)*1000));ke+=15/+$('bpm').value;dich=(dich+1)%16}}
+function phat(v){mo();ac.resume();clearInterval(hen);hen=0;if(v){dich=0;ke=ac.currentTime+.05;hen=setInterval(vong,30)}else o.flat().forEach(c=>c.classList.remove('chay'));$('choi').textContent=v?'Dừng':'Nghe'}
+$('choi').onclick=()=>phat(!hen);$('xoa').onclick=()=>{g=g.map(r=>r.map(()=>0));ve()};$('ngau').onclick=()=>{g=g.map((r,y)=>r.map((_,x)=>+(Math.random()<(y===2?.45:x%4===0?.4:.14))));ve()};
+document.addEventListener('visibilitychange',()=>document.hidden&&hen&&phat(false));nap(0);
+</script></body></html>

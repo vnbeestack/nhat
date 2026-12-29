@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kho Gọn, phần mềm giữ kho</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lexend/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--tim:#5b4be1;--ke:#d9d8e4;--dau:#f0eff7;--muc:#1e1b3a}
+body{font:400 15px/1.4 'Lexend Variable',sans-serif;color:var(--muc);height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden;background:#fff}
+.thanh{display:flex;gap:18px;align-items:center;padding:12px 18px;background:var(--tim);color:#fff}.thanh b{font-size:20px;font-weight:700;margin-right:auto}
+.thanh a{color:#fff;text-underline-offset:4px}
+.ct{display:flex;border-bottom:1px solid var(--ke);height:42px;align-items:center}.ct span{width:74px;text-align:center;font-weight:600;border-right:1px solid var(--ke);line-height:42px}.ct i{padding:0 14px;color:var(--tim);font-family:Georgia,serif;font-size:18px}
+.ct input{flex:1;min-width:0;height:100%;border:0;font:inherit;outline:0;color:inherit;background:none}
+.cuon{overflow:auto;position:relative}
+.luoi{display:grid;grid-template-columns:46px repeat(12,minmax(104px,1fr));grid-auto-rows:34px;min-width:1294px;position:relative}
+.d{position:sticky;background:var(--dau);display:grid;place-items:center;font-size:13px;border:solid var(--ke);border-width:0 1px 1px 0;color:#5a5676}
+.d.c{top:0;z-index:3}.d.h{left:0;z-index:2}.d.on{background:#dcd8ff;color:var(--tim);font-weight:700}
+.o{border:solid var(--ke);border-width:0 1px 1px 0;padding:0 9px;display:flex;align-items:center;cursor:cell;overflow:hidden;white-space:nowrap;background:#fff;outline:0;user-select:none}
+.o.so{justify-content:end;font-variant-numeric:tabular-nums}
+.o.dem{background:var(--dem)}.o.dam{font-weight:700}
+.o.to{font-size:clamp(34px,4.4vw,66px);line-height:1.04;font-weight:750;letter-spacing:-.045em;white-space:normal;align-items:center;padding:10px 14px}
+.o.vua{font-size:19px;white-space:normal;line-height:1.45;align-items:start;padding:12px 14px}
+.o.lon{font-size:44px;font-weight:750;letter-spacing:-.04em}
+.o.nhap{background:#fff7c9;box-shadow:inset 0 0 0 1px #e6c93a}
+.o.nut{background:var(--tim);color:#fff;font-weight:650;justify-content:center;cursor:pointer;font-size:17px}
+.o:focus{box-shadow:inset 0 0 0 3px var(--tim);z-index:1}.o.nut:focus{box-shadow:inset 0 0 0 3px #1e1b3a}
+.o input{all:unset;width:100%;text-align:inherit}
+.cot{align-self:end;background:var(--m);width:100%;height:var(--h);transition:height .4s;border-radius:0}
+.the{display:flex;background:var(--dau);border-top:1px solid var(--ke);padding:0 12px;overflow-x:auto}
+.the button{font:inherit;border:0;background:none;padding:13px 22px;cursor:pointer;color:inherit;white-space:nowrap;border-right:1px solid var(--ke)}
+.the [aria-selected=true]{background:#fff;color:var(--tim);font-weight:700;box-shadow:inset 0 -4px 0 var(--tim)}.the button:focus-visible{outline:3px solid var(--tim);outline-offset:-3px}
+.the p{margin-left:auto;padding:13px 10px;color:#5a5676;white-space:nowrap}
+@media(max-width:700px){.luoi{font-size:13.5px;grid-template-columns:34px repeat(12,71px);min-width:0;width:max-content}.the p{display:none}.o.to{font-size:34px}.thanh a.an{display:none}}
+</style></head><body>
+<div class="thanh"><b>Kho Gọn</b><a class="an" href="mailto:hoi@vidu.vn">Hỏi người thật</a><a href="mailto:hoi@vidu.vn">Dùng thử 30 ngày</a></div>
+<div class="ct"><span id="ten">A1</span><i>fx</i><input id="fx" aria-label="Thanh công thức"></div>
+<div class="cuon" id="cuon"><div class="luoi" id="luoi"></div></div><div class="the" id="the" role="tablist"></div>
+<script>
+// Ô: [địa chỉ, rộng, cao, nội dung, lớp, kiểu số]. Nội dung bắt đầu bằng = là công thức.
+const T={'Trang chủ':[
+['A1',7,5,'Kho của bạn đang nằm trong 14 file Excel?','to'],['A6',5,3,'Kho Gọn gom lại thành một bảng duy nhất, cả nhà cùng nhìn, không ai ghi đè lên ai.','vua'],['A10',3,2,'Dùng thử 30 ngày','nut'],['D10',3,2,'Xem bảng giá','nut2'],
+['H1',5,1,'Thử số của bạn vào ô vàng','dam tim'],['H2',4,1,'Đơn hàng mỗi ngày'],['L2',1,1,120,'nhap'],['H3',4,1,'Phút dò kho cho mỗi đơn'],['L3',1,1,4,'nhap'],['H4',4,1,'Lương kho mỗi giờ (đ)'],['L4',1,1,32000,'nhap'],
+['H5',4,1,'Giờ dò kho mỗi tháng'],['L5',1,1,'=L2*L3*26/60'],['H6',4,1,'Sau khi dùng Kho Gọn'],['L6',1,1,'=L5*0.25'],['H7',5,1,'Mỗi tháng bạn bớt được (đ)','dam'],['H8',5,3,'=(L5-L6)*L4','lon tim'],
+['H12',2,1,'Giờ dò kho'],['H13',1,6,'','cot:L5:#ff8a5c'],['I13',1,6,'','cot:L6:#5b4be1'],['H19',1,1,'Trước'],['I19',1,1,'Sau'],
+['A13',2,1,'Việc','dam'],['C13',2,1,'Excel','dam'],['E13',2,1,'Kho Gọn','dam'],['A14',2,1,'Hai người cùng sửa'],['C14',2,1,'File (1) (2) (cuối)'],['E14',2,1,'Thấy nhau ngay'],['A15',2,1,'Sắp hết hàng'],['C15',2,1,'Khách hỏi mới biết'],['E15',2,1,'Báo trước 3 ngày'],['A16',2,1,'Quét mã vạch'],['C16',2,1,'Không có'],['E16',2,1,'Bằng điện thoại'],['A17',2,1,'Mang dữ liệu đi'],['C17',2,1,'Được'],['E17',2,1,'Được, vẫn là Excel']],
+'Bảng giá':[['A1',8,3,'Trả theo số kho','to'],['A5',2,1,'Số kho của bạn','dam'],['C5',1,1,2,'nhap'],['A6',2,1,'Số tháng trả trước','dam'],['C6',1,1,12,'nhap'],['A8',2,1,'Gói','dam'],['C8',2,1,'Mỗi kho mỗi tháng (đ)','dam'],['E8',2,1,'Bạn trả (đ)','dam'],['A9',2,1,'Một mình'],['C9',2,1,99000],['E9',2,1,'=C9*C5*C6'],['A10',2,1,'Cả nhà'],['C10',2,1,249000],['E10',2,1,'=C10*C5*C6'],['A11',2,1,'Nhiều chi nhánh'],['C11',2,1,490000],['E11',2,1,'=C11*C5*C6'],['A13',6,2,'Gói nào cũng có quét mã vạch, xuất Excel và người thật trả lời tin nhắn.','vua'],['A16',3,2,'Dùng thử 30 ngày','nut']],
+'Hỏi đáp':[['A1',8,3,'Người ta hay hỏi','to'],['A5',4,2,'Tôi không rành máy tính thì sao?','vua dam'],['E5',6,2,'Nếu bạn sửa được ô vàng ở trang chủ thì bạn dùng được Kho Gọn.','vua'],['A7',4,2,'Chuyển từ Excel mất bao lâu?','vua dam'],['E7',6,2,'Gửi file cho chúng tôi buổi sáng, buổi chiều có kho mới.','vua'],['A9',4,2,'Nghỉ dùng thì dữ liệu đi đâu?','vua dam'],['E9',6,2,'Bạn tải về dạng Excel bất cứ lúc nào, kể cả sau khi ngừng trả tiền 90 ngày.','vua']]};
+const $=i=>document.getElementById(i),C='ABCDEFGHIJKL',L=$('luoi');let tr='Trang chủ',G={},cur,goc='L5';const cx=a=>[C.indexOf(a[0]),+a.slice(1)];
+const tinh=(e,d=0)=>{if(typeof e==='number')return e;if(typeof e!=='string'||e[0]!=='='||d>20)return e;const s=e.slice(1).toUpperCase();if(!/^[A-L0-9.+\-*/() ]+$/.test(s))return'#LỖI';
+ const tk=s.match(/[A-L]\d+|\d+\.?\d*|[+\-*/()]/g)||[];let p=0;const nt=()=>{const t=tk[p++];if(t==='('){const v=cg();p++;return v}if(t==='-')return-nt();if(/^[A-L]/.test(t)){const o=G[t];const v=o?tinh(o.v,d+1):0;return+v||0}return+t},nh=()=>{let v=nt();while(tk[p]==='*'||tk[p]==='/'){const o=tk[p++],w=nt();v=o==='*'?v*w:v/w}return v},cg=()=>{let v=nh();while(tk[p]==='+'||tk[p]==='-'){const o=tk[p++],w=nh();v=o==='+'?v+w:v-w}return v};const v=cg();return isFinite(v)?v:'#LỖI'};
+const fm=v=>typeof v==='number'?v.toLocaleString('vi-VN',{maximumFractionDigits:v<1000?1:0}):v;
+function dung(){L.innerHTML='';G={};const H=40;const de=(t,k,c,r)=>{const e=document.createElement('div');e.className='d '+k;e.textContent=t;e.style.gridArea=`${r}/${c}`;e.dataset.t=t;L.append(e)};de('','c h',1,1);[...C].forEach((c,i)=>de(c,'c',i+2,1));for(let i=1;i<=H;i++)de(i,'h',1,i+1);
+ const ban=new Set();const them=(a,w,h,v,l='')=>{const[c,r]=cx(a),e=document.createElement('div');e.tabIndex=-1;e.className='o '+l.split(' ').filter(x=>!x.startsWith('cot:')&&x!=='tim'&&x!=='nut2').join(' ');if(l.includes('tim'))e.style.color='var(--tim)';if(l==='nut2'){e.style.cssText='color:var(--tim);font-weight:650;justify-content:center;cursor:pointer;font-size:17px;box-shadow:inset 0 0 0 2px var(--tim)'}
+ e.style.gridArea=`${r+1}/${c+2}/span ${h}/span ${w}`;const o=G[a]={v,e,l,a,c,r,w,h};for(let i=0;i<w;i++)for(let j=0;j<h;j++)ban.add(C[c+i]+(r+j));e.onfocus=()=>chon(a);e.ondblclick=()=>sua(a);if(l.startsWith('nut'))e.onclick=()=>{if(l==='nut2'){tr='Bảng giá';dung()}else{o.v='Kiểm tra hộp thư nhé';tinhlai()}};L.append(e)};
+ // Màn hình hẹp: chuyển khối tính tiền ở cột H-L xuống dưới, đưa về cột A-E
+ const hep=innerWidth<700&&tr==='Trang chủ',doi=v=>typeof v==='string'?v.replace(/\b([H-L])(\d+)\b/g,(_,c,r)=>C[C.indexOf(c)-7]+(+r+18)):v;goc=hep?'E23':'L5';
+ (hep?T[tr].map(([a,w,h,v,l])=>[doi(a),w,h,/^=/.test(v)?doi(v):v,doi(l)]):T[tr]).forEach(x=>them(x[0],innerWidth<700?Math.min(x[1],5):x[1],...x.slice(2)));for(let r=1;r<=H;r++)for(const c of C)if(!ban.has(c+r))them(c+r,1,1,'');
+ $('the').innerHTML='';for(const t in T){const b=document.createElement('button');b.role='tab';b.textContent=t;b.setAttribute('aria-selected',t===tr);b.onclick=()=>{tr=t;dung()};$('the').append(b)}$('the').insertAdjacentHTML('beforeend','<p>Bấm hai lần vào ô vàng để sửa số</p>');
+ tinhlai();chon('A1');$('cuon').scrollTo(0,0)}
+function tinhlai(){for(const a in G){const o=G[a],v=tinh(o.v);if(o.l.startsWith('cot:')){const[,q,m]=o.l.split(':');const max=Math.max(+tinh(G[goc].v)||1,1);o.e.innerHTML=`<div class="cot" style="--m:${m};--h:${Math.min(100,100*tinh(G[q].v)/max)}%"></div>`;o.e.style.alignItems='end';continue}o.e.textContent=fm(v);o.e.classList.toggle('so',typeof v==='number'&&!o.l.includes('lon'))}}
+function chon(a){cur=a;const o=G[a];Object.values(G).forEach(x=>x.e.tabIndex=x===o?0:-1);$('ten').textContent=a;$('fx').value=o.v;document.querySelectorAll('.d').forEach(d=>d.classList.toggle('on',d.dataset.t===C[o.c]||d.dataset.t===String(o.r)))}
+const nhan=s=>{s=s.trim();const n=Number(s.replace(/\./g,'').replace(',','.'));return s!==''&&s[0]!=='='&&isFinite(n)?n:s};
+function sua(a,dau){const o=G[a];if(o.l.startsWith('nut')||o.l.startsWith('cot'))return;const i=document.createElement('input');i.value=dau??o.v;i.setAttribute('aria-label','Sửa ô '+a);o.e.textContent='';o.e.append(i);i.focus();dau??i.select();let x=0;const xong=ok=>{if(x)return;x=1;if(ok)o.v=nhan(i.value);tinhlai();chon(a)};i.onblur=()=>xong(1);i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){xong(1);o.e.focus()}if(e.key==='Escape'){xong(0);o.e.focus()}}}
+L.addEventListener('keydown',e=>{const o=G[cur],m={ArrowRight:[o.w,0],ArrowLeft:[-1,0],ArrowDown:[0,o.h],ArrowUp:[0,-1]}[e.key];if(m){e.preventDefault();const c=o.c+m[0],r=o.r+m[1];const n=Object.values(G).find(q=>c>=q.c&&c<q.c+q.w&&r>=q.r&&r<q.r+q.h);n?.e.focus()}else if(e.key==='Enter'){e.preventDefault();o.l.startsWith('nut')?o.e.click():sua(cur)}else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey)sua(cur,e.key),e.preventDefault()});
+$('fx').onkeydown=e=>{if(e.key==='Enter'){G[cur].v=nhan(e.target.value);tinhlai();G[cur].e.focus()}};
+let cham=0;L.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const t=e.target.closest('.nhap');if(t&&t===cham)sua(cur);cham=t});
+dung();
+</script></body></html>

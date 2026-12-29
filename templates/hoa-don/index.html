@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quán Ca Ba</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/recursive/full.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--hong:#f4a9bb;--dam:#e98aa2;--muc:#23222b;--giay:#fdfdfb;--may:#2f3f9e}
+body{font:500 16px/1.45 'Recursive Variable',monospace;font-variation-settings:'MONO' 1,'CASL' .3;color:var(--muc);min-height:100dvh;background:conic-gradient(var(--dam) 25%,var(--hong) 0 50%,var(--dam) 0 75%,var(--hong) 0) 0 0/120px 120px}
+.quay{display:grid;grid-template-columns:minmax(0,560px) minmax(300px,380px);justify-content:center;gap:clamp(28px,7vw,110px);padding:0 20px 80px}
+.may{height:74px;background:var(--may);border-radius:0 0 16px 16px;position:relative;z-index:2;margin:0 -16px;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px 8px;font-weight:700}
+.may:after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:7px;border-radius:4px;background:#141c50}
+.may i{width:12px;height:12px;border-radius:50%;background:#7dffb0}
+.giay{background:var(--giay);padding:34px clamp(18px,4vw,36px) 56px;margin-top:-14px;position:relative;
+ --r:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:var(--r)}
+.dai{animation:in 1.5s steps(22) both}
+@keyframes in{from{clip-path:inset(0 0 100% 0);transform:translateY(-30px)}to{clip-path:inset(0 0 0 0)}}
+h1{font-size:clamp(52px,9vw,92px);line-height:.98;font-weight:900;letter-spacing:-.05em;font-variation-settings:'MONO' 0,'CASL' 1;margin-bottom:14px}
+hr{border:0;border-top:2px dashed var(--muc);margin:24px 0}
+h2{font-size:21px;font-weight:800;margin-bottom:8px}
+.mon{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:baseline;gap:8px;padding:9px 6px;cursor:pointer;font-size:17px}
+.mon:hover{background:#ffe95c}.mon:focus-visible{outline:3px solid var(--may)}
+.mon b{font-weight:600}.mon i{flex:1;border-bottom:2px dotted #aaa;transform:translateY(-4px)}
+.mon small{display:block;font-size:14px;color:#64636d;font-weight:400}
+.phu{position:sticky;top:0;align-self:start}
+.dong{display:flex;justify-content:space-between;gap:10px;animation:nha .35s steps(4)}
+@keyframes nha{from{margin-top:-24px;opacity:0}}
+.tong{display:flex;justify-content:space-between;font-size:30px;font-weight:900;letter-spacing:-.03em}
+.vach{height:58px;margin-top:24px;background:repeating-linear-gradient(90deg,var(--muc) 0 2px,#0000 2px 5px,var(--muc) 5px 9px,#0000 9px 11px,var(--muc) 11px 12px,#0000 12px 17px)}
+.nut{font:inherit;font-weight:800;width:100%;margin-top:20px;padding:15px;border:0;border-radius:8px;background:var(--may);color:#fff;cursor:pointer}
+.nut:disabled{background:#d9d9de;color:#6a6a74;cursor:default}.nut:focus-visible{outline:3px solid #000;outline-offset:3px}
+.xoa{all:unset;cursor:pointer;padding:0 8px;font-weight:800}.xoa:focus-visible{outline:2px solid}
+.xe{animation:xe .8s cubic-bezier(.5,0,.8,.4) forwards}@keyframes xe{20%{transform:rotate(-2deg) translateY(6px)}to{transform:translateY(110vh) rotate(9deg)}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 20px}dd{margin:0;text-align:right}
+@media(max-width:860px){.quay{grid-template-columns:minmax(0,560px);padding-inline:26px}.phu{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body><div class="quay">
+<main><div class="may"><span>Ca Ba</span><i></i></div><div class="giay dai">
+<h1>Quán Ca Ba</h1><p>Mở từ 22:00 đến 6:00 sáng, cho người làm khuya, học khuya và người chưa muốn về.</p><hr><div id="menu"></div>
+<h2>Ghé quán</h2><dl><dt>Địa chỉ</dt><dd>27 hẻm Đèn Dầu</dd><dt>Điện thoại</dt><dd>0900 000 000</dd><dt>Mật khẩu wifi</dt><dd>ngu-di-ban-oi</dd><dt>Ổ cắm</dt><dd>41 cái, đếm rồi</dd></dl><hr>
+<p>Mỗi ngày quán treo 10 ly cà phê đã trả tiền sẵn cho cô chú quét đường. Bạn muốn treo thêm thì nói với quầy.</p><div class="vach"></div></div></main>
+<aside class="phu"><div class="may"><span>Phiếu của bạn</span><i></i></div><div class="giay" id="phieu"></div></aside></div>
+<script>
+const M={"Thức cả đêm":[["Cà phê phin đậm",25,"Robusta Đắk Lắk, 25 gam bột"],["Bạc xỉu ca ba",32,"Nhiều sữa cho người còn 1 tiếng nữa"],["Cold brew 20 giờ",45,"Ủ từ tối hôm trước"]],"Dịu lại":[["Trà gừng mật ong",30,"Không caffein"],["Sữa đậu nành nóng",20,"Nấu lúc nửa đêm"]],"Lót dạ":[["Bánh mì chảo 2 trứng",48,"Đến khi hết bánh"],["Mì gói trứng lòng đào",35,"Món bán chạy nhất lúc 3 giờ"],["Chuối nướng nước cốt dừa",28,"Chỉ thứ sáu, thứ bảy"]]};
+const gia={},gio={},menu=document.getElementById('menu'),ph=document.getElementById('phieu'),k=n=>n.toLocaleString('vi-VN')+'.000';
+for(const[n,ds]of Object.entries(M)){menu.insertAdjacentHTML('beforeend',`<h2>${n}</h2>`);for(const[t,g,m]of ds){gia[t]=g;const b=document.createElement('button');b.className='mon';b.innerHTML=`<span><b>${t}</b><small>${m}</small></span><i></i><span>${k(g)}</span>`;b.setAttribute('aria-label',`Thêm ${t}, ${g} nghìn`);b.onclick=()=>{gio[t]=(gio[t]||0)+1;ve(t)};menu.append(b)}menu.insertAdjacentHTML('beforeend','<hr>')}
+let so=118;
+function ve(moi){const ks=Object.keys(gio);const tong=ks.reduce((a,t)=>a+gio[t]*gia[t],0);
+ph.innerHTML=`<p>Phiếu số ${so}</p><hr>`+(ks.length?'':'<p>Chạm vào món trong thực đơn, máy sẽ in vào đây.</p>')+ks.map(t=>`<div class="dong" ${t===moi?'':'style="animation:none"'}><span>${gio[t]} × ${t}</span><span>${k(gio[t]*gia[t])}<button class="xoa" data-t="${t}" aria-label="Bớt ${t}">−</button></span></div>`).join('')+`<hr><div class="tong"><span>Cộng</span><span>${tong?k(tong):0} đ</span></div><button class="nut" ${tong?'':'disabled'}>Xé phiếu và gửi quầy</button>`;
+ph.querySelectorAll('.xoa').forEach(b=>b.onclick=()=>{const t=b.dataset.t;--gio[t]||delete gio[t];ve()});
+ph.querySelector('.nut').onclick=()=>{ph.classList.add('xe');setTimeout(()=>{for(const t in gio)delete gio[t];const cu=so++;ph.classList.remove('xe');ph.innerHTML=`<h2>Phiếu ${cu} đã tới quầy</h2><p>Đồ uống của bạn xong sau khoảng 6 phút. Đọc số ${cu} khi đến lấy.</p>`;ph.classList.add('dai');const b=document.createElement('button');b.className='nut';b.textContent='Gọi thêm';b.onclick=()=>ve();ph.append(b)},matchMedia('(prefers-reduced-motion:reduce)').matches?10:800)}}
+ve();
+</script></body></html>

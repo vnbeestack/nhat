@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đoàn rối Đèn Dầu</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/yeseva-one/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/piazzolla/index.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{--v:#ffc65a;--r:#c2611a;font:500 19px/1.5 'Piazzolla Variable',serif;background:#2a0f08;color:#ffe3b0;height:100dvh;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.man{position:relative;overflow:hidden;margin:clamp(10px,1.6vw,22px) clamp(10px,1.6vw,22px) 0;border-radius:4px;touch-action:none;cursor:none;background:radial-gradient(circle at var(--x,60%) var(--y,40%),#fff3cf 0,var(--v) 18%,var(--r) 78%);transition:--v .6s}
+.man:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#6b2a0a14 3px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#6b2a0a14 3px 4px);box-shadow:inset 0 0 90px #5a1d0899}
+svg.c{position:absolute;inset:0;width:100%;height:100%}
+.lop{fill:#2a0f08;transform-box:view-box}
+.lop .lo{fill:var(--v)}
+h1{position:absolute;left:clamp(18px,4vw,60px);top:clamp(14px,3.4vh,40px);font:400 clamp(40px,7.4vw,116px)/1.06 'Yeseva One';color:#2a0f08;pointer-events:none;max-width:8em;z-index:1}
+.duoi{display:flex;gap:18px clamp(20px,4vw,60px);padding:16px clamp(16px,2.4vw,36px) 20px;align-items:center;flex-wrap:wrap}
+.vo{display:flex;gap:6px;flex-wrap:wrap}.vo button{font:400 clamp(17px,1.5vw,22px) 'Yeseva One';background:none;border:0;color:#ffe3b0;padding:10px 16px;cursor:pointer}
+.vo [aria-pressed=true]{background:#ffc65a;color:#2a0f08}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ke{flex:1 1 320px;min-height:3em}.ve{font:400 20px 'Yeseva One';background:#d8431f;color:#fff;border:0;padding:15px 26px;cursor:pointer}
+@media(max-width:640px){.duoi{gap:8px}#ke{font-size:17px}.vo button{padding:8px 10px}}
+</style></head><body>
+<div class="man" id="man"><h1 id="ten"></h1><svg class="c" id="c" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+<div class="duoi"><div class="vo" id="vo"></div><p id="ke" aria-live="polite"></p><button class="ve" id="ve">Giữ vé, 120.000 đ</button></div>
+<script>
+const q=(cx,cy,r)=>`<circle class="lo" cx="${cx}" cy="${cy}" r="${r}"/>`,
+cay=(x,y,s,l=1)=>`<g transform="translate(${x} ${y}) scale(${s*l} ${s})"><path d="M-7 0Q4-120-8-250L10-252Q22-120 14 0Z"/>${[[-150,-300],[-120,-210],[-60,-360],[60,-370],[135,-310],[130,-215]].map(([a,b])=>`<path d="M0-246Q${a*.5} ${b-50} ${a} ${b+70}Q${a*.42} ${b+18} 0-246Z"/>`).join('')}</g>`,
+nha=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-150-110Q-90-130-60-215Q0-190 60-215Q90-130 150-110L120-106V-20H-120V-106Z"/>${[-104,-60,-16,28,72].map(a=>`<rect class="lo" x="${a}" y="-88" width="30" height="40"/>`).join('')}<path d="M-112-20V0M-40-20V0M40-20V0M112-20V0" stroke="#2a0f08" stroke-width="12"/></g>`,
+nguoi=(x,y,s,non,tay)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-34 0L-18-96Q-26-150 0-156Q26-150 20-96L40 0Z"/><circle cy="-176" r="21"/>${non?'<path d="M-52-178L0-222L52-178Q0-164-52-178Z"/>':'<path d="M-26-182Q-30-216 0-214Q34-214 26-176L38-160Q16-166 14-190Q-6-196-26-182Z"/>'}<path d="M8-140Q${tay[0]*.5} ${tay[1]+10} ${tay[0]} ${tay[1]}" stroke="#2a0f08" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M${tay[0]} ${tay[1]}L${tay[0]+14} 90M0-20V90" stroke="#2a0f08" stroke-width="4"/>${[0,1,2].map(i=>q(0,-120+i*34,6)).join('')}<path class="lo" d="M-14-14L-4-60L-1-14ZM8-14L10-60L22-14Z"/></g>`,
+song=(y,d)=>`<path d="M-300 ${y}${Array.from({length:18},(_,i)=>`q50-${d} 100 0`).join('')}V900H-300Z"/>`;
+const rong=`<g transform="translate(700 330)"><path d="M-330 90Q-280-60-170 30T0 20T160-40Q190-110 262-108L300-150L304-112L350-120L322-92Q376-78 390-44L340-36L384-14Q330 8 286-16Q240 0 214 40Q130 120 30 90T-140 110T-276 130Q-300 150-352 190Q-352 130-330 90Z"/>${[-250,-190,-130,-70,-10,50,110,165].map((x,i)=>`<path class="lo" d="M${x} ${[78,48,62,78,62,58,58,28][i]}q14-22 28 0q-14 16-28 0Z"/>`).join('')}${q(300,-78,9)}<path d="M-180 24L-150-30L-128 34M-40 36L-8-20L18 26M100 8L122-50L152-26" /><path d="M388-40Q440-60 456-100M384-20Q440-10 470 26" stroke="#2a0f08" stroke-width="6" fill="none"/><path d="M-60 90V460M210 30L230 460" stroke="#2a0f08" stroke-width="4"/></g>`;
+const trau=`<g transform="translate(730 560)"><path d="M-190 0L-180-90Q-210-170-120-186Q0-206 90-178Q120-210 166-196Q206-236 214-292Q250-230 214-188Q240-176 262-126Q256-100 226-104L186-116Q160-90 140-86L146 0H112L100-70Q0-46-108-72L-116 0H-150L-152-60L-160 0Z"/><path d="M-186-150Q-236-120-224-40" stroke="#2a0f08" stroke-width="8" fill="none"/>${q(200,-158,6)}${[-110,-60,-10,40].map(x=>`<path class="lo" d="M${x}-150q20-14 32 6q-14 20-32-6Z"/>`).join('')}</g>`+nguoi(700,380,.72,1,[70,-190]);
+const thuyen=`<g transform="translate(690 500)"><path d="M-230-50Q0 50 240-64Q200 40 110 44H-120Q-200 30-230-50Z"/><path d="M-90-10Q-90-110 20-112Q110-108 106-14Z"/>${[-60,-26,8,42].map(x=>`<rect class="lo" x="${x}" y="-84" width="20" height="50"/>`).join('')}</g>`+nguoi(530,480,.86,1,[-60,-60]);
+// Vở diễn: màu màn, màu rìa, lời kể, các lớp [khoảng cách tới màn 0..1, hình]
+const V=[{t:'Rồng xin mưa',v:'#ffc65a',r:'#c2611a',k:'Ba năm không mưa, cô út trong làng bơi ra giữa sông hỏi rồng một câu. Diễn 50 phút, trẻ từ 5 tuổi xem được.',l:[[.06,song(560,22)],[.16,nha(1010,560)],[.32,rong],[.55,nguoi(330,560,1,0,[80,-170])],[.8,cay(80,680,1.1)]]},
+{t:'Trâu đi lạc',v:'#ffd98a',r:'#8d9a3c',k:'Con trâu bỏ nhà đi tìm bãi cỏ nó thấy trong mơ, thằng Tý đi tìm trâu. Vở vui, có phần khán giả làm tiếng ếch.',l:[[.06,'<path d="M-300 590Q300 530 700 580T1600 560V900H-300Z"/>'],[.14,nha(250,575)],[.36,trau],[.6,cay(1080,650,.9,-1)],[.85,'<g transform="translate(120 640)">'+[-80,-40,0,40,80].map(x=>`<path d="M${x-9} 0Q${x} -100 ${x+x*.6} -170Q${x+16} -90 ${x+10} 0Z"/>`).join('')+'</g>']]},
+{t:'Người chở trăng',v:'#e6e6c0',r:'#3f6f7d',k:'Ông lái đò nhận chở một vị khách tròn, sáng và rất nặng. Vở gần như không lời, có đàn bầu chơi sống.',l:[[.04,'<circle cx="860" cy="190" r="92" fill="none" stroke="#2a0f08" stroke-width="9"/>'],[.12,song(540,16)],[.34,thuyen],[.62,song(600,30)],[.84,cay(1120,690,1.05,-1)]]}];
+const $=i=>document.getElementById(i),m=$('man'),im=matchMedia('(prefers-reduced-motion:reduce)').matches;let lx=.62,ly=.36,x=lx,y=ly,i=0,tay=0;
+function dien(j){i=j;const v=V[j];document.body.style.setProperty('--v',v.v);document.body.style.setProperty('--r',v.r);$('ten').textContent=v.t;$('ke').textContent=v.k;$('c').innerHTML=v.l.map(l=>`<g class="lop">${l[1]}</g>`).join('')+'<g id="den"><circle r="13" fill="#fffbe8"/><circle r="30" fill="none" stroke="#fffbe8" stroke-width="2" opacity=".8"/></g>';[...$('vo').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j));$('ve').textContent='Giữ vé, 120.000 đ';
+ if(!im)$('c').animate([{opacity:0},{opacity:1}],500)}
+V.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v.t;b.onclick=()=>dien(j);$('vo').append(b)});
+function ve(t){requestAnimationFrame(ve);if(!tay&&!im){lx=.6+Math.sin(t/2600)*.17;ly=.36+Math.cos(t/3300)*.08}x+=(lx-x)*.12;y+=(ly-y)*.12;m.style.setProperty('--x',x*100+'%');m.style.setProperty('--y',y*100+'%');
+ const s=$('c'),p=new DOMPoint(x*m.clientWidth,y*m.clientHeight).matrixTransform(s.getCTM().inverse());
+ [...s.querySelectorAll('.lop')].forEach((g,k)=>{const d=V[i].l[k][0],z=1+d*.42;g.setAttribute('transform',`translate(${p.x*(1-z)} ${p.y*(1-z)+d*40}) scale(${z})`);const bl=(d*5).toFixed(1);if(g.dataset.b!==bl){g.dataset.b=bl;g.style.filter=d>.1?`blur(${bl}px)`:'';g.style.opacity=1-d*.28}});
+ $('den')?.setAttribute('transform',`translate(${p.x} ${p.y})`)}
+const di=e=>{const r=m.getBoundingClientRect();lx=(e.clientX-r.left)/r.width;ly=(e.clientY-r.top)/r.height;tay=1};m.onpointermove=di;m.onpointerdown=di;m.onpointerleave=()=>tay=0;
+$('ve').onclick=()=>$('ve').textContent='Đã giữ một vé '+V[i].t;dien(0);requestAnimationFrame(ve);
+</script></body></html>

@@ -1,0 +1,98 @@
+/* Trang thư viện cố ý lặng: một nền xanh nhạt, một màu mực, một màu cam cho chỗ bấm được. Các mẫu mới là nhân vật chính. */
+:root {
+  --nen: #c3d9ee;
+  --muc: #0d1b3d;
+  --cam: #ff5a1f;
+  --giay: #f4f8fc;
+  --le: clamp(16px, 3.4vw, 56px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 500 17px/1.5 'Familjen Grotesk Variable', sans-serif; background: var(--nen); color: var(--muc); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--muc); outline-offset: 3px; }
+.an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.chu { background: none; border: 0; padding: 6px 0; cursor: pointer; font-weight: 650; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; white-space: nowrap; }
+.chu:hover { text-decoration-color: var(--cam); }
+.chu[aria-pressed='true'] { background: var(--muc); color: #fff; padding: 6px 12px; text-decoration: none; }
+.chinh { background: var(--muc); color: #fff; border: 0; padding: 13px 22px; font-weight: 700; cursor: pointer; }
+.chinh:hover { background: #24407f; }
+
+.dau { padding: 22px var(--le) clamp(32px, 4vw, 56px); }
+.hang-dau { display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; }
+.hang-dau strong { font-size: 30px; font-weight: 700; letter-spacing: -0.04em; margin-right: auto; }
+.tim input { background: var(--giay); border: 0; padding: 11px 16px; width: min(320px, 60vw); }
+.tim input::placeholder { color: #4d5c80; }
+
+h1 { font-size: clamp(36px, 6.1vw, 100px); line-height: 1.16; font-weight: 700; letter-spacing: -0.045em; max-width: 17em; margin: clamp(36px, 7vh, 88px) 0 24px; }
+h1 select {
+  appearance: none; appearance: base-select;
+  display: inline-flex; font: inherit; letter-spacing: inherit; line-height: 1.02; max-width: 100%;
+  background: var(--cam); color: var(--muc); border: 0; border-radius: 0; padding: 0 0.16em 0.07em; cursor: pointer; field-sizing: content; text-overflow: ellipsis;
+}
+h1 select:hover { background: #ff7a48; }
+h1 select::picker-icon { font-size: 0.42em; align-self: center; transition: rotate 0.2s; }
+h1 select:open::picker-icon { rotate: 180deg; }
+h1 select::picker(select) { appearance: base-select; border: 0; background: var(--muc); color: #fff; padding: 8px; margin-top: 8px; box-shadow: 0 24px 50px -20px #0d1b3dcc; }
+h1 option { font-size: clamp(19px, 1.9vw, 28px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 600; padding: 9px 16px; }
+@supports (appearance: base-select) { h1 option:hover, h1 option:focus-visible { background: var(--cam); color: var(--muc); outline: 0; } h1 option::checkmark { color: var(--cam); } h1 option:hover::checkmark { color: inherit; } }
+@supports not (appearance: base-select) { h1 option { color: #000; background: #fff; } }
+.kq { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; font-size: 19px; }
+
+.luoi { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(32px, 4.4vw, 72px) clamp(16px, 2.2vw, 36px); padding: 0 var(--le) 80px; }
+.the { grid-column: span 6; contain: layout; }
+/* Nhịp to nhỏ thay đổi, để hàng ảnh không thành bảng kẻ ô */
+@media (min-width: 900px) {
+  .the:nth-child(7n + 1) { grid-column: span 7; }
+  .the:nth-child(7n + 2) { grid-column: span 5; }
+  .the:nth-child(7n + 3), .the:nth-child(7n + 4), .the:nth-child(7n + 5) { grid-column: span 4; }
+  .the:nth-child(7n + 6) { grid-column: span 5; }
+  .the:nth-child(7n) { grid-column: span 7; }
+}
+.the a { display: block; }
+.khung { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.khung img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.the a:hover .khung, .the a:focus-visible .khung { outline: 6px solid var(--cam); }
+.song { display: block; width: 100%; height: 100%; }
+.song iframe { width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.mota { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: baseline; padding-top: 14px; }
+.mota h2 { font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -0.025em; }
+.mota p { grid-column: 1 / -1; max-width: 60ch; }
+.chan { padding: 26px var(--le) 34px; background: var(--muc); color: #dbe7f5; }
+
+.xem { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--nen); color: inherit; }
+.xem[open] { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+.san { display: grid; place-items: stretch center; min-height: 0; background: #97b6d6; }
+.may { width: 100%; height: 100%; transition: max-width 0.4s cubic-bezier(0.3, 1, 0.4, 1); view-transition-name: may; }
+.may iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.xem aside { display: flex; flex-direction: column; gap: 18px; padding: 20px 24px; min-height: 0; }
+.dk { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; }
+.noi { flex: 1; overflow: auto; min-height: 0; }
+.noi h2 { font-size: 36px; line-height: 1.08; letter-spacing: -0.035em; margin: 8px 0 12px; }
+.noi h3 { font-size: 17px; font-weight: 750; margin-top: 20px; }
+.noi ul { padding-left: 18px; }
+.lon { font-size: 19px; }
+.co { border: 0; padding: 0; display: flex; background: var(--giay); }
+.co label { flex: 1 1 auto; text-align: center; padding: 10px 6px; font-size: 15px; font-weight: 650; cursor: pointer; white-space: nowrap; }
+.co label:has(:checked) { background: var(--cam); }
+.co label:has(:focus-visible) { outline: 3px solid var(--muc); }
+.co input { position: absolute; opacity: 0; pointer-events: none; }
+.tin { min-height: 1.5em; font-size: 15px; }
+body:has(.xem[open]) { overflow: hidden; }
+
+::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.3, 1, 0.4, 1); }
+
+@media (max-width: 899px) {
+  .xem[open] { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .xem aside { max-height: 38dvh; overflow: auto; padding: 14px 16px; gap: 10px; }
+  .noi { flex: none; overflow: visible; }
+  .noi h2 { font-size: 26px; margin: 2px 0 6px; }
+  .co { display: none; }
+}
+@media (max-width: 640px) {
+  .the { grid-column: 1 / -1; }
+  h1 { margin-top: 32px; }
+  .tim { order: 3; width: 100%; } .tim input { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
